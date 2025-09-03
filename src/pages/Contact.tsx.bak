@@ -1,0 +1,369 @@
+import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { MapPin, Phone, Mail, Clock, Send, CheckCircle, AlertCircle } from 'lucide-react';
+import { Container, Button } from '../components/ui';
+
+export const Contact: React.FC = () => {
+  const { t } = useTranslation();
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    company: '',
+    phone: '',
+    service: '',
+    message: ''
+  });
+  const [formStatus, setFormStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
+
+  const services = t('contact.page.services', { returnObjects: true }) as string[];
+
+  const contactInfo = [
+    {
+      icon: Phone,
+      label: t('contact.page.contactInfo.phone.label'),
+      value: t('contact.page.contactInfo.phone.value'),
+      href: 'tel:+5511999999999'
+    },
+    {
+      icon: Mail,
+      label: t('contact.page.contactInfo.email.label'),
+      value: t('contact.page.contactInfo.email.value'),
+      href: 'mailto:contato@nexusbiotox.com'
+    },
+    {
+      icon: MapPin,
+      label: t('contact.page.contactInfo.address.label'),
+      value: t('contact.page.contactInfo.address.value'),
+      href: '#'
+    },
+    {
+      icon: Clock,
+      label: t('contact.page.contactInfo.hours.label'),
+      value: t('contact.page.contactInfo.hours.value'),
+      href: '#'
+    }
+  ];
+
+  const faqQuestions = t('contact.page.faq.questions', { returnObjects: true }) as Array<{
+    question: string;
+    answer: string;
+  }>;
+
+  const specializedFeatures = t('contact.page.specializedService.features', { returnObjects: true }) as string[];
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    });
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setFormStatus('sending');
+
+    // Simular envio do formulário
+    try {
+      await new Promise(resolve => setTimeout(resolve, 2000));
+      setFormStatus('success');
+      setFormData({
+        name: '',
+        email: '',
+        company: '',
+        phone: '',
+        service: '',
+        message: ''
+      });
+    } catch (error) {
+      setFormStatus('error');
+    }
+  };
+
+  return (
+    <div className="pt-20">
+      {/* Hero Section */}
+      <section className="bg-nexus-gradient text-white py-20">
+        <Container>
+          <div className="text-center max-w-4xl mx-auto">
+            <h1 className="text-4xl md:text-5xl font-bold mb-6">
+              {t('contact.page.hero.title')} <span className="text-nexus-200">{t('contact.page.hero.titleHighlight')}</span>
+            </h1>
+            <p className="text-xl text-nexus-100 leading-relaxed">
+              {t('contact.page.hero.description')}
+            </p>
+          </div>
+        </Container>
+      </section>
+
+      {/* Contact Form and Info */}
+      <section className="py-20 bg-gray-50">
+        <Container>
+          <div className="grid lg:grid-cols-3 gap-12">
+            {/* Contact Form */}
+            <div className="lg:col-span-2">
+              <div className="bg-white p-8 rounded-lg shadow-lg">
+                <h2 className="text-2xl font-bold text-gray-900 mb-6">{t('contact.page.form.title')}</h2>
+                
+                {formStatus === 'success' && (
+                  <div className="bg-green-50 border border-green-200 rounded-lg p-4 mb-6">
+                    <div className="flex items-center">
+                      <CheckCircle className="w-5 h-5 text-green-600 mr-2" />
+                      <span className="text-green-800 font-medium">{t('contact.page.form.successTitle')}</span>
+                    </div>
+                    <p className="text-green-700 text-sm mt-1">
+                      {t('contact.page.form.successMessage')}
+                    </p>
+                  </div>
+                )}
+
+                {formStatus === 'error' && (
+                  <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
+                    <div className="flex items-center">
+                      <AlertCircle className="w-5 h-5 text-red-600 mr-2" />
+                      <span className="text-red-800 font-medium">{t('contact.page.form.errorTitle')}</span>
+                    </div>
+                    <p className="text-red-700 text-sm mt-1">
+                      {t('contact.page.form.errorMessage')}
+                    </p>
+                  </div>
+                )}
+
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
+                        {t('contact.page.form.nameLabel')}
+                      </label>
+                      <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        required
+                        value={formData.name}
+                        onChange={handleInputChange}
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-nexus-500 focus:border-nexus-500"
+                        placeholder={t('contact.page.form.namePlaceholder')}
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
+                        {t('contact.page.form.emailLabel')}
+                      </label>
+                      <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        required
+                        value={formData.email}
+                        onChange={handleInputChange}
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-nexus-500 focus:border-nexus-500"
+                        placeholder={t('contact.page.form.emailPlaceholder')}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <label htmlFor="company" className="block text-sm font-medium text-gray-700 mb-2">
+                        {t('contact.page.form.companyLabel')}
+                      </label>
+                      <input
+                        type="text"
+                        id="company"
+                        name="company"
+                        value={formData.company}
+                        onChange={handleInputChange}
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-nexus-500 focus:border-nexus-500"
+                        placeholder={t('contact.page.form.companyPlaceholder')}
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-2">
+                        {t('contact.page.form.phoneLabel')}
+                      </label>
+                      <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        value={formData.phone}
+                        onChange={handleInputChange}
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-nexus-500 focus:border-nexus-500"
+                        placeholder={t('contact.page.form.phonePlaceholder')}
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label htmlFor="service" className="block text-sm font-medium text-gray-700 mb-2">
+                      {t('contact.page.form.serviceLabel')}
+                    </label>
+                    <select
+                      id="service"
+                      name="service"
+                      value={formData.service}
+                      onChange={handleInputChange}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-nexus-500 focus:border-nexus-500"
+                    >
+                      <option value="">{t('contact.page.form.servicePlaceholder')}</option>
+                      {services.map((service) => (
+                        <option key={service} value={service}>
+                          {service}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-2">
+                      {t('contact.page.form.messageLabel')}
+                    </label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      required
+                      rows={6}
+                      value={formData.message}
+                      onChange={handleInputChange}
+                      className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-nexus-500 focus:border-nexus-500"
+                      placeholder={t('contact.page.form.messagePlaceholder')}
+                    />
+                  </div>
+
+                  <Button
+                    type="submit"
+                    variant="primary"
+                    size="lg"
+                    className="w-full"
+                    disabled={formStatus === 'sending'}
+                  >
+                    {formStatus === 'sending' ? (
+                      <>
+                        <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-2"></div>
+                        {t('contact.page.form.sending')}
+                      </>
+                    ) : (
+                      <>
+                        <Send className="w-5 h-5 mr-2" />
+                        {t('contact.page.form.sendButton')}
+                      </>
+                    )}
+                  </Button>
+                </form>
+              </div>
+            </div>
+
+            {/* Contact Info */}
+            <div className="space-y-6">
+              <div className="bg-white p-6 rounded-lg shadow-lg">
+                <h3 className="text-xl font-bold text-gray-900 mb-6">{t('contact.page.contactInfo.title')}</h3>
+                <div className="space-y-4">
+                  {contactInfo.map((info, index) => (
+                    <div key={index} className="flex items-start">
+                      <div className="w-10 h-10 bg-nexus-100 rounded-lg flex items-center justify-center mr-4 flex-shrink-0">
+                        <info.icon className="w-5 h-5 text-nexus-600" />
+                      </div>
+                      <div>
+                        <h4 className="font-medium text-gray-900">{info.label}</h4>
+                        <a
+                          href={info.href}
+                          className="text-gray-600 hover:text-nexus-600 transition-colors"
+                        >
+                          {info.value}
+                        </a>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="bg-nexus-gradient text-white p-6 rounded-lg">
+                <h3 className="text-xl font-bold mb-4">{t('contact.page.specializedService.title')}</h3>
+                <p className="text-nexus-100 mb-4">
+                  {t('contact.page.specializedService.description')}
+                </p>
+                <ul className="space-y-2 text-nexus-100">
+                  {specializedFeatures.map((feature, index) => (
+                    <li key={index}>• {feature}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="bg-white p-6 rounded-lg shadow-lg">
+                <h3 className="text-xl font-bold text-gray-900 mb-4">{t('contact.page.responseTime.title')}</h3>
+                <div className="space-y-3">
+                  <div className="flex justify-between">
+                    <span className="text-gray-600">{t('contact.page.responseTime.email')}</span>
+                    <span className="font-medium">{t('contact.page.responseTime.emailTime')}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-600">{t('contact.page.responseTime.phone')}</span>
+                    <span className="font-medium">{t('contact.page.responseTime.phoneTime')}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-gray-600">{t('contact.page.responseTime.proposal')}</span>
+                    <span className="font-medium">{t('contact.page.responseTime.proposalTime')}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* FAQ Section */}
+      <section className="py-20 bg-white">
+        <Container>
+          <div className="text-center mb-16">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">{t('contact.page.faq.title')}</h2>
+            <p className="text-gray-600 max-w-2xl mx-auto">
+              {t('contact.page.faq.description')}
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <div className="space-y-6">
+              {faqQuestions.slice(0, 3).map((faq, index) => (
+                <div key={index}>
+                  <h4 className="font-bold text-gray-900 mb-2">{faq.question}</h4>
+                  <p className="text-gray-600 text-sm">
+                    {faq.answer}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <div className="space-y-6">
+              {faqQuestions.slice(3, 6).map((faq, index) => (
+                <div key={index + 3}>
+                  <h4 className="font-bold text-gray-900 mb-2">{faq.question}</h4>
+                  <p className="text-gray-600 text-sm">
+                    {faq.answer}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* Map Section */}
+      <section className="py-16 bg-gray-50">
+        <Container>
+          <div className="text-center mb-12">
+            <h2 className="text-2xl font-bold text-gray-900 mb-4">{t('contact.page.location.title')}</h2>
+            <p className="text-gray-600">
+              {t('contact.page.location.description')}
+            </p>
+          </div>
+          
+          <div className="bg-gradient-to-br from-nexus-100 to-biotox-200 rounded-lg h-64 flex items-center justify-center">
+            <div className="text-center">
+              <MapPin className="w-16 h-16 text-nexus-600 mx-auto mb-4" />
+              <p className="text-gray-700 font-medium">{t('contact.page.location.mapTitle')}</p>
+              <p className="text-gray-600 text-sm">{t('contact.page.location.address')}</p>
+            </div>
+          </div>
+        </Container>
+      </section>
+    </div>
+  );
+};

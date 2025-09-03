@@ -29,8 +29,8 @@ const OptimizedImage: React.FC<OptimizedImageProps> = ({
 
   if (isError) {
     return (
-      <div className={`bg-secondary-100 flex items-center justify-center ${className}`}>
-        <span className="text-secondary-500 text-sm">Erro ao carregar imagem</span>
+      <div className={`bg-nexus-100 flex items-center justify-center ${className}`}>
+        <span className="text-nexus-500 text-sm">Erro ao carregar imagem</span>
       </div>
     );
   }
@@ -38,8 +38,8 @@ const OptimizedImage: React.FC<OptimizedImageProps> = ({
   return (
     <div className={`relative overflow-hidden ${className}`}>
       {!isLoaded && (
-        <div className="absolute inset-0 bg-secondary-100 flex items-center justify-center">
-          <Loader2 className="h-6 w-6 animate-spin text-secondary-400" />
+        <div className="absolute inset-0 bg-nexus-100 flex items-center justify-center">
+          <Loader2 className="h-6 w-6 animate-spin text-nexus-400" />
         </div>
       )}
       <img

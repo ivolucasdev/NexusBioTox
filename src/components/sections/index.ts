@@ -1,0 +1,13 @@
+export { Header } from './Header';
+export { HeroSection } from './HeroSection';
+export { ResearchInfoSection } from './ResearchInfoSection';
+export { ZebrafishModelSection } from './ZebrafishModelSection';
+export { ServicesSection } from './ServicesSection';
+export { LaboratorySection } from './LaboratorySection';
+export { AboutSection } from './AboutSection';
+export { PartnersSection } from './PartnersSection';
+export { ManifestoSection } from './ManifestoSection';
+export { ZebrafishEducationSection } from './ZebrafishEducationSection';
+export { AlternativeModelsSection } from './AlternativeModelsSection';
+export { Footer } from './Footer';
+export { Home } from '../../pages/Home';

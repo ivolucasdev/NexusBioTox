@@ -1,0 +1,1007 @@
+{
+  "navigation": {
+    "home": "Home",
+    "about": "About Us",
+    "model": "The Model",
+    "services": "Services",
+    "blog": "Blog", 
+    "contact": "Contacts"
+  },
+  "common": {
+    "learnMore": "Learn More",
+    "contactUs": "Contact Us",
+    "getQuote": "Get Quote",
+    "readMore": "Read More",
+    "viewAll": "View All",
+    "ourServices": "Our Services",
+    "ourTeam": "Our Team",
+    "language": "Language",
+    "loading": "Loading...",
+    "send": "Send",
+    "close": "Close",
+    "next": "Next",
+    "previous": "Previous",
+    "yes": "Yes",
+    "no": "No",
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "delete": "Delete",
+    "view": "View",
+    "download": "Download",
+    "advantages": "Advantages"
+  },
+  "hero": {
+    "title": "Leader in the use of alternative in vivo models for toxicological testing in Brazil",
+    "subtitle": "Zebrafish",
+    "description": "NexusBioTox's expertise in Zebrafish manipulation enables the assessment of new molecule toxicity using embryos of this organism. This capability allows investigating and understanding the potential effects of chemical compounds and drug candidates in a living system relevant to biomedical research.",
+    "primaryCta": "I WANT TO TEST MY PRODUCTS",
+    "secondaryCta": "Learn About the Model"
+  },
+  "about": {
+    "title": "About Us",
+    "subtitle": "We are pioneers in Brazil in toxicological testing using the alternative Zebrafish model, committed to responsible and sustainable scientific innovation.",
+    "ourHistory": "Our History",
+    "foundedText": "Founded in 2020, NexusBioTox was born from the need to offer modern and ethical alternatives to traditional toxicological testing in Brazil.",
+    "teamText": "Our multidisciplinary team of scientists and researchers works tirelessly to develop innovative methods that accelerate the development of new products while respecting the principles of the 3Rs: Reduce, Refine and Replace the use of animals in research.",
+    "leaderText": "Today we are a national reference in zebrafish testing, serving pharmaceutical, cosmetic, food and agrochemical laboratories throughout the country.",
+    "stats": {
+      "testsPerformed": "Tests Performed",
+      "clientsServed": "Clients Served",
+      "publications": "Scientific Publications",
+      "satisfaction": "Client Satisfaction"
+    },
+    "missionVisionValues": "Mission, Vision and Values",
+    "principlesText": "Our fundamental principles guide every decision and action in our scientific journey.",
+    "mission": "Mission",
+    "missionText": "To offer innovative solutions in toxicological testing using alternative models, promoting responsible and sustainable scientific development.",
+    "vision": "Vision",
+    "visionText": "To be the leading company in Latin America in zebrafish toxicological testing, recognized for scientific excellence and ethical commitment.",
+    "values": "Values",
+    "valuesText": "Ethics, scientific excellence, responsible innovation, sustainability and commitment to animal and human welfare.",
+    "ethics": "Ethics",
+    "ethicsText": "Commitment to alternative methods that reduce the use of animals in research.",
+    "excellence": "Excellence",
+    "excellenceText": "Rigorous quality standards following Good Laboratory Practices (GLP).",
+    "sustainability": "Sustainability",
+    "sustainabilityText": "Responsible research that considers environmental and social impact.",
+    "innovation": "Innovation",
+    "innovationText": "Continuous development of new methodologies and technologies.",
+    "team": {
+      "title": "Our Team",
+      "subtitle": "Highly qualified professionals dedicated to excellence in toxicological research.",
+      "roles": {
+        "scientificDirector": "Scientific Director",
+        "researchCoordinator": "Research Coordinator",
+        "glpSpecialist": "GLP Specialist",
+        "seniorResearcher": "Senior Researcher"
+      }
+    },
+    "certifications": {
+      "title": "Certifications and Quality",
+      "subtitle": "Our laboratory follows the most rigorous quality standards and international certifications.",
+      "glp": "Good Laboratory Practices certification for quality assurance and traceability.",
+      "iso": "International accreditation for technical competence in laboratory testing.",
+      "oecd": "We follow OECD guidelines for chemical testing and good practices."
+    },
+    "cta": {
+      "title": "Ready to learn more about our services?",
+      "subtitle": "Contact us and discover how we can help with your research and development projects.",
+      "contactButton": "Contact Us",
+      "servicesButton": "Our Services"
+    },
+    "companySection": {
+      "title": "Would you like to know more about our company, mission, vision and values?",
+      "subtitle": "Or about our laboratory and research team?",
+      "button": "LEARN MORE ABOUT THE COMPANY"
+    },
+    "ourHistoryTitle": "Our History",
+    "valueTitles": {
+      "ethics": "Ethics",
+      "excellence": "Excellence", 
+      "sustainability": "Sustainability",
+      "innovation": "Innovation"
+    },
+    "valueDescriptions": {
+      "ethics": "Commitment to alternative methods that reduce the use of animals in research.",
+      "excellence": "Rigorous quality standards following Good Laboratory Practices (GLP).",
+      "sustainability": "Responsible research that considers environmental and social impact.",
+      "innovation": "Continuous development of new methodologies and technologies."
+    },
+    "teamMembers": {
+      "maria": {
+        "name": "Dr. Maria Silva",
+        "role": "Scientific Director",
+        "specialization": "Ph.D. in Toxicology",
+        "experience": "15 years in zebrafish research"
+      },
+      "joao": {
+        "name": "Dr. João Santos", 
+        "role": "Research Coordinator",
+        "specialization": "Ph.D. in Molecular Biology",
+        "experience": "12 years in biotechnology"
+      },
+      "ana": {
+        "name": "Dr. Ana Costa",
+        "role": "GLP Specialist",
+        "specialization": "M.Sc. in Pharmacology",
+        "experience": "10 years in quality control"
+      },
+      "carlos": {
+        "name": "Dr. Carlos Lima",
+        "role": "Senior Researcher",
+        "specialization": "Ph.D. in Ecotoxicology",
+        "experience": "8 years in alternative models"
+      }
+    },
+    "certificationsDetails": {
+      "blpTitle": "GLP Certified",
+      "blpDescription": "Good Laboratory Practices certification for quality assurance and traceability.",
+      "isoTitle": "ISO 17025", 
+      "isoDescription": "International accreditation for technical competence in laboratory testing.",
+      "oecdTitle": "OECD Guidelines",
+      "oecdDescription": "We follow OECD guidelines for chemical testing and good practices."
+    }
+  },
+  "services": {
+    "title": "Our Services",
+    "subtitle": "Complete solutions in alternative toxicology",
+    "portfolio": {
+      "title": "Our portfolio features 5 different biological models",
+      "subtitle": "that assess biosafety in the development of new",
+      "industries": "pharmaceuticals, cosmetics, foods, agrochemicals and other chemical substances."
+    },
+    "zebrafish": "Zebrafish (Danio rerio)",
+    "drosophila": "Fruit fly (Drosophila melanogaster)",
+    "artemia": "Artemia salina",
+    "planarias": "Planarians (Dugesia japonica)",
+    "bioquimica": "Biochemical Analysis (Redox Biology)",
+    "process": {
+      "title": "Our Process",
+      "subtitle": "Structured methodology to ensure accurate and reliable results",
+      "consultation": {
+        "title": "Initial Consultation",
+        "description": "Discussion of objectives and definition of the ideal protocol"
+      },
+      "proposal": {
+        "title": "Technical Proposal",
+        "description": "Development of detailed proposal with timeline and costs"
+      },
+      "execution": {
+        "title": "Execution",
+        "description": "Testing performed following GLP protocols"
+      },
+      "analysis": {
+        "title": "Analysis",
+        "description": "Data processing and statistical analysis"
+      },
+      "report": {
+        "title": "Report",
+        "description": "Delivery of complete and traceable technical report"
+      }
+    },
+    "cta": {
+      "title": "Ready to start your project?",
+      "subtitle": "Our team of specialists is ready to develop the ideal protocol for your specific needs.",
+      "quoteButton": "Get Quote",
+      "specialistButton": "Talk to Specialist"
+    },
+    "modal": {
+      "interested": "Interested in this model?",
+      "contact": "Contact us to discuss how this biological model can meet your specific toxicological testing needs."
+    },
+    "page": {
+      "hero": {
+        "title": "Our",
+        "titleHighlight": "Services",
+        "description": "Complete portfolio of toxicological tests using the zebrafish model, offering fast, reliable and ethical results for your research.",
+        "quoteButton": "Request Quote"
+      },
+      "portfolioSection": {
+        "title": "Test Portfolio",
+        "description": "Six different toxicological assays to evaluate the biosafety of pharmaceuticals, cosmetics, foods and chemicals."
+      },
+      "serviceDetails": [
+        {
+          "name": "Z-TOX",
+          "fullName": "Basic Toxicity Test",
+          "description": "Fundamental assessment of acute toxicity in zebrafish embryos",
+          "duration": "24-48 hours",
+          "parameters": ["Mortality", "Malformations", "Edemas", "Behavior"],
+          "applications": ["Initial screening", "Safety assessment", "Compound comparison"],
+          "price": "Contact us",
+          "deliveryTime": "Contact us"
+        },
+        {
+          "name": "Z-TOX 2.0",
+          "fullName": "Advanced Toxicity Test",
+          "description": "Enhanced version with biochemical and molecular analyses",
+          "duration": "48-72 hours",
+          "parameters": ["Histopathological analysis", "Biomarkers", "Gene expression", "Cellular stress"],
+          "applications": ["Pharmaceutical research", "Cosmetic development", "Detailed analysis"],
+          "price": "Contact us",
+          "deliveryTime": "Contact us"
+        },
+        {
+          "name": "Z-NeuroTox",
+          "fullName": "Neurotoxicity Assessment",
+          "description": "Specific analysis of effects on central and peripheral nervous systems",
+          "duration": "48-96 hours",
+          "parameters": ["Locomotor activity", "Neural development", "Neurotransmitters", "Behavior"],
+          "applications": ["Neurological drugs", "Agrochemicals", "Food additives"],
+          "price": "Contact us",
+          "deliveryTime": "Contact us"
+        },
+        {
+          "name": "Z-OxiStress",
+          "fullName": "Oxidative Stress Analysis",
+          "description": "Measurement of cellular damage caused by free radicals",
+          "duration": "24-72 hours",
+          "parameters": ["ROS/RNS", "Antioxidants", "Lipid peroxidation", "DNA damage"],
+          "applications": ["Nutraceuticals", "Anti-aging cosmetics", "Antioxidant research"],
+          "price": "Contact us",
+          "deliveryTime": "Contact us"
+        },
+        {
+          "name": "Z-BioMol",
+          "fullName": "Redox Biology",
+          "description": "Enzymatic activity of antioxidants and oxidative stress biomarkers",
+          "duration": "48-120 hours",
+          "parameters": ["Superoxide Dismutase (SOD)", "Catalase (CAT)", "Glutathione S-transferase (GST)", "Acetylcholinesterase (AChE)", "Lipid Peroxidation (TBARS)", "Total Sulfhydryls (T-SH)", "Total Glutathione (GSH)", "Carbonylated Proteins (PC)", "Total Proteins (TP)"],
+          "applications": ["Biotechnology", "Pharmaceutical research", "Cosmetics", "Nutrition", "Agrochemical effects", "Environmental analysis", "Ecotoxicology"],
+          "price": "Contact us",
+          "deliveryTime": "Contact us"
+        },
+        {
+          "name": "Z-EcoTox",
+          "fullName": "Ecotoxicological Assessment",
+          "description": "Analysis of environmental impact of chemical substances",
+          "duration": "72-120 hours",
+          "parameters": ["Aquatic toxicity", "Bioaccumulation", "Persistence", "Chronic effects"],
+          "applications": ["Agrochemicals", "Industrial effluents", "Chemical products"],
+          "price": "Contact us",
+          "deliveryTime": "Contact us"
+        }
+      ],
+      "serviceInfo": {
+        "title": "Service Information",
+        "duration": "Duration:",
+        "deliveryTime": "Delivery Time:",
+        "price": "Price:",
+        "parametersTitle": "Parameters Analyzed:",
+        "applicationsTitle": "Applications:",
+        "requestButton": "Request This Test"
+      },
+      "benefits": {
+        "title": "Why Choose Our Services?",
+        "description": "We offer unique advantages that make our services the best choice for your toxicological research.",
+        "list": [
+          {
+            "title": "Fast Results",
+            "description": "Customized timelines according to your needs"
+          },
+          {
+            "title": "GLP Quality",
+            "description": "All tests follow Good Laboratory Practices"
+          },
+          {
+            "title": "Ethical Method",
+            "description": "Significant reduction in the use of vertebrate animals"
+          },
+          {
+            "title": "Reliable Results",
+            "description": "High correlation with traditional models"
+          }
+        ]
+      },
+      "processSection": {
+        "title": "Our Process",
+        "description": "A structured workflow that ensures quality, traceability and reliable results."
+      },
+      "sectors": {
+        "title": "Industries Served",
+        "description": "Our services serve various industries that require reliable and ethical toxicological assessment.",
+        "list": [
+          {
+            "title": "Pharmaceutical",
+            "description": "Development of new drugs and safety assessment"
+          },
+          {
+            "title": "Cosmetic",
+            "description": "Safety testing for beauty and personal care products"
+          },
+          {
+            "title": "Agrochemical",
+            "description": "Assessment of pesticides and fertilizers"
+          },
+          {
+            "title": "Food",
+            "description": "Testing of additives, preservatives and new ingredients"
+          }
+        ]
+      },
+      "ctaSection": {
+        "title": "Ready to start your project?",
+        "description": "Our team of specialists is ready to develop the ideal protocol for your specific needs.",
+        "phone": "+55 (82) 99985-3884",
+        "email": "contact@nexusbiotox.com",
+        "primaryButton": "Request Quote",
+        "secondaryButton": "Talk to Specialist"
+      }
+    }
+  },
+  "contact": {
+    "title": "Contact Us",
+    "subtitle": "We are ready to discuss your project and develop customized solutions for your toxicological testing needs.",
+    "page": {
+      "hero": {
+        "title": "Contact",
+        "titleHighlight": "Us",
+        "description": "We are ready to discuss your project and develop customized solutions for your toxicological testing needs."
+      },
+      "form": {
+        "title": "Request a Quote",
+        "nameLabel": "Full Name *",
+        "namePlaceholder": "Your full name",
+        "emailLabel": "Email *",
+        "emailPlaceholder": "your@email.com",
+        "companyLabel": "Company",
+        "companyPlaceholder": "Your company name",
+        "phoneLabel": "Phone",
+        "phonePlaceholder": "(82) 99985-3884",
+        "serviceLabel": "Service of Interest",
+        "servicePlaceholder": "Select a service",
+        "messageLabel": "Message *",
+        "messagePlaceholder": "Describe your project, objectives and any specific requirements...",
+        "sendButton": "Send Message",
+        "sending": "Sending...",
+        "successTitle": "Message sent successfully!",
+        "successMessage": "We will contact you within 24 hours.",
+        "errorTitle": "Error sending message",
+        "errorMessage": "Please try again or contact us directly."
+      },
+      "services": [
+        "Z-TOX - Basic Toxicity Test",
+        "Z-TOX 2.0 - Advanced Toxicity Test",
+        "Z-NeuroTox - Neurotoxicity Assessment",
+        "Z-OxiStress - Oxidative Stress Analysis",
+        "Z-BioMol - Biomolecule Test",
+        "Z-EcoTox - Ecotoxicological Assessment",
+        "Custom Consultation",
+        "Other"
+      ],
+      "contactInfo": {
+        "title": "Contact Information",
+        "phone": {
+          "label": "Phone",
+          "value": "+55 (82) 99985-3884"
+        },
+        "email": {
+          "label": "Email",
+          "value": "contact@nexusbiotox.com"
+        },
+        "address": {
+          "label": "Address",
+          "value": "Av. Paulista, 1000 - São Paulo, SP"
+        },
+        "hours": {
+          "label": "Hours",
+          "value": "Mon-Fri: 8am-6pm"
+        }
+      },
+      "specializedService": {
+        "title": "Specialized Service",
+        "description": "Our team of specialists is available to clarify doubts and develop customized solutions.",
+        "features": [
+          "Free technical consultation",
+          "Customized proposal",
+          "Support throughout the process",
+          "Detailed technical reports"
+        ]
+      },
+      "responseTime": {
+        "title": "Response Time",
+        "email": "Email:",
+        "emailTime": "24 hours",
+        "phone": "Phone:",
+        "phoneTime": "Immediate",
+        "proposal": "Proposal:",
+        "proposalTime": "2-3 business days"
+      },
+      "faq": {
+        "title": "Frequently Asked Questions",
+        "description": "Clarify your main questions about our services and processes.",
+        "questions": [
+          {
+            "question": "What is the timeframe for results?",
+            "answer": "Depending on the test, 3 to 14 business days. Consult our team for specific deadlines for your project."
+          },
+          {
+            "question": "Do tests follow international standards?",
+            "answer": "Yes, we strictly follow OECD guidelines and internationally recognized GLP protocols."
+          },
+          {
+            "question": "What is the minimum sample volume?",
+            "answer": "Varies according to the test. Generally between 1-10mg for most assays. Consult us for your specific case."
+          },
+          {
+            "question": "Are reports accepted by regulatory agencies?",
+            "answer": "Yes, our reports follow GLP standards and are accepted by major national and international regulatory agencies."
+          },
+          {
+            "question": "Do you offer technical consulting?",
+            "answer": "Yes, we offer specialized consulting for protocol development and results interpretation."
+          },
+          {
+            "question": "How do you ensure confidentiality?",
+            "answer": "All information is protected by confidentiality agreements and strict data protection policies."
+          }
+        ]
+      },
+      "location": {
+        "title": "Our Location",
+        "description": "Visit our laboratory and get to know our structure up close.",
+        "mapTitle": "Interactive Map",
+        "address": "Av. Paulista, 1000 - São Paulo, SP"
+      }
+    },
+    "form": {
+      "name": "Full name",
+      "email": "Email",
+      "company": "Company",
+      "phone": "Phone",
+      "service": "Service of interest",
+      "selectService": "Select a service",
+      "message": "Message",
+      "messagePlaceholder": "Describe your project and how we can help...",
+      "required": "Required field",
+      "invalidEmail": "Invalid email",
+      "send": "Send Message",
+      "sending": "Sending...",
+      "successTitle": "Message sent successfully!",
+      "successMessage": "We will contact you soon.",
+      "errorTitle": "Error sending message",
+      "errorMessage": "Try again or contact us by phone."
+    },
+    "info": {
+      "phone": "Phone",
+      "email": "Email",
+      "address": "Address",
+      "hours": "Hours",
+      "businessHours": "Mon-Fri: 8am-6pm"
+    },
+    "whyChoose": {
+      "title": "Why choose NexusBioTox?",
+      "expertise": {
+        "title": "Scientific Expertise",
+        "description": "Highly qualified team with international experience"
+      },
+      "quality": {
+        "title": "Guaranteed Quality",
+        "description": "GLP and ISO 17025 certifications"
+      },
+      "speed": {
+        "title": "Fast Results",
+        "description": "Reduced deadlines without compromising quality"
+      },
+      "support": {
+        "title": "Complete Support",
+        "description": "Follow-up at all stages of the project"
+      }
+    }
+  },
+  "manifesto": {
+    "title": "NexusBioTox Manifesto",
+    "text1": "At NexusBioTox, we believe that science must evolve along with ethics.",
+    "text2": "That's why we became leaders in the use of alternative models like Zebrafish, enabling toxicological screening of chemical compounds with speed, precision and responsibility.",
+    "text3": "Our commitment is to translational science, animal welfare and efficient solutions that accelerate innovation without sacrificing the principles that drive us.",
+    "text4": "We unite deep academic knowledge with private sector agility to offer pharmaceutical, cosmetic, agricultural and chemical industries a new way of thinking about pre-clinical testing: more ethical, more effective, more human.",
+    "closing": "We are NexusBioTox. Alternative models, real results."
+  },
+  "zebrafishEducation": {
+    "title": "Why test with Zebrafish?",
+    "subtitle": "Toxicological screening with Danio rerio is recognized by regulatory authorities such as OECD, ANVISA and EMA. But what makes this model so powerful?",
+    "regulatoryTitle": "Recognized by Global Regulatory Authorities",
+    "advantagesTitle": "Scientific and Ethical Advantages",
+    "modelTitle": "Validated Scientific Model",
+    "predictability": "High toxicological predictability",
+    "predictabilityText": "Zebrafish embryos share about 70% of genes with humans.",
+    "speed": "Fast and scalable results",
+    "speedText": "Allows evaluation of hundreds of compounds in just a few days.",
+    "cost": "Low cost and high reproducibility",
+    "costText": "Ideal for initial screenings before advancing to mammalian testing.",
+    "ethical": "Reduction of higher vertebrate animal use",
+    "ethicalText": "Embryos up to 5 dpf are not considered animals by the Ethics Code.",
+    "multiparametric": "Multiparametric application",
+    "multiparametricText": "Behavior, morphology, genotoxicity, neurotoxicity and more.",
+    "stats": {
+      "genesShared": "Genes shared with humans",
+      "developmentTime": "Complete development",
+      "compoundsTested": "Compounds tested simultaneously",
+      "correlation": "Correlation with mammals"
+    },
+    "cta": {
+      "title": "Ready to learn more about our Zebrafish tests?",
+      "subtitle": "Discover how we can accelerate your product development with ethical, fast and scientifically robust assays."
+    }
+  },
+  "alternativeModels": {
+    "title": "Alternative In Vivo Models",
+    "subtitle": "At NexusBioTox, we use models recognized by international science to offer effective, fast toxicological screenings aligned with ethical principles of experimentation.",
+    "description": "Learn about the main models we use and their applications.",
+    "zebrafish": {
+      "name": "Zebrafish",
+      "description": "Vertebrate model for studies in developmental toxicology, neurobehavior and drug safety.",
+      "applications": "Systemic, neuro, hepatic toxicity",
+      "responseTime": "5-7 days",
+      "advantages": [
+        "70% of genes homologous to humans",
+        "External and rapid development (embryo to larva in 5 days)",
+        "Ideal for cardiac, hepatic, reproductive and neurotoxic toxicity screenings",
+        "Recognized in OECD guidelines (such as Tests 236, 229 and 210)",
+        "High scalability and real-time visualization of morphological and behavioral effects"
+      ]
+    },
+    "drosophila": {
+      "name": "Fruit fly",
+      "description": "Invertebrate with strong genetic basis, excellent for functional toxicity, neurodegeneration and genotoxicity studies.",
+      "applications": "Neurotoxicity, genotoxicity, longevity",
+      "responseTime": "7-10 days",
+      "advantages": [
+        "60% of genes related to human diseases",
+        "Robust model for neurobehavioral screenings",
+        "Ideal for testing compounds with action in specific molecular pathways",
+        "Reproduces toxic effects related to longevity and metabolism"
+      ]
+    },
+    "artemia": {
+      "name": "Artemia salina",
+      "description": "Crustacean widely used as initial screening for acute environmental and pharmacological toxicity.",
+      "applications": "General, environmental, acute toxicity",
+      "responseTime": "1-2 days",
+      "advantages": [
+        "Easy cultivation and hatching in laboratory",
+        "Rapid response to toxic compounds (24–48h)",
+        "Ideal for preliminary assessment of general toxicity (screening)",
+        "Recognized for its correlation with more complex assays"
+      ]
+    },
+    "planaria": {
+      "name": "Planarians",
+      "description": "Emerging model organism for neurotoxicity and regeneration studies.",
+      "applications": "Neurotoxicity, regeneration, behavior",
+      "responseTime": "2-4 days",
+      "advantages": [
+        "Neural and body regeneration capacity",
+        "Sensitive to neurotoxic compounds and behavioral disruptors",
+        "Ideal for motility, phototaxis and regeneration screenings",
+        "Used in recent research focusing on molecular and redox mechanisms"
+      ]
+    },
+    "tableTitle": "Comparative Table of Alternative Models",
+    "model": "Model",
+    "vertebrate": "Vertebrate",
+    "cost": "Cost",
+    "scalability": "Scalability",
+    "responseTime": "Response time",
+    "mainApplications": "Main applications",
+    "costLevels": {
+      "veryLow": "Very low",
+      "low": "Low",
+      "medium": "Medium"
+    },
+    "scalabilityLevels": {
+      "medium": "Medium",
+      "high": "High",
+      "veryHigh": "Very high"
+    },
+    "benefits": {
+      "title": "At NexusBioTox, you find:",
+      "ethicalReduction": "Ethical reduction of mammal use",
+      "ethicalReductionDesc": "Significant decrease in the need for testing on higher vertebrate animals",
+      "fastResults": "Fast and reliable results",
+      "fastResultsDesc": "Efficient screenings with responses in days, not weeks or months",
+      "validatedModels": "Scientifically validated models",
+      "validatedModelsDesc": "Organisms recognized by the international scientific community",
+      "compliance": "Compliance with international standards",
+      "complianceDesc": "We follow OECD, ANVISA and other regulatory agency guidelines",
+      "support": "Complete analysis support",
+      "supportDesc": "Specialized data interpretation and detailed reports"
+    },
+    "labels": {
+      "responseTime": "Response time",
+      "mainApplications": "Main applications",
+      "vertebrate": "Vertebrate",
+      "invertebrate": "Invertebrate"
+    }
+  },
+  "model": {
+    "title": "The Zebrafish Model",
+    "subtitle": "Danio rerio, known as zebrafish, is a revolutionary alternative model that offers fast, ethical and scientifically relevant results for toxicological testing.",
+    "cta": "Request Quote",
+    "advantages": {
+      "title": "Competitive Advantages",
+      "subtitle": "Zebrafish offers unique advantages that make it the ideal model for modern and ethical toxicological testing.",
+      "speed": {
+        "title": "Speed",
+        "description": "Results in 24-120 hours vs. weeks in traditional models"
+      },
+      "ethics": {
+        "title": "Ethics",
+        "description": "Significant reduction in the use of adult vertebrate animals"
+      },
+      "cost": {
+        "title": "Cost-Effective",
+        "description": "Up to 90% more economical than traditional tests"
+      },
+      "biological": {
+        "title": "Biological Relevance",
+        "description": "70% genetic similarity with humans"
+      }
+    },
+    "characteristics": {
+      "title": "Unique Characteristics",
+      "transparency": {
+        "title": "Transparency",
+        "description": "Transparent embryos allow direct observation of organs"
+      },
+      "development": {
+        "title": "Rapid Development",
+        "description": "Complete development cycle in 5 days"
+      },
+      "reproduction": {
+        "title": "High Reproductivity",
+        "description": "Hundreds of embryos per reproduction"
+      },
+      "maintenance": {
+        "title": "Easy Maintenance",
+        "description": "Low operational and infrastructure costs"
+      },
+      "genome": {
+        "title": "Sequenced Genome",
+        "description": "Well-known and documented genetic basis"
+      },
+      "international": {
+        "title": "International Standard",
+        "description": "Accepted by regulatory agencies worldwide"
+      }
+    },
+    "lifecycle": {
+      "title": "Development Cycle",
+      "subtitle": "Follow the main phases of zebrafish embryonic development and the ideal moments for different types of testing.",
+      "phases": {
+        "fertilization": {
+          "stage": "0-24h",
+          "title": "Fertilization",
+          "description": "Beginning of embryonic development"
+        },
+        "gastrulation": {
+          "stage": "24-48h",
+          "title": "Gastrulation",
+          "description": "Formation of basic organs"
+        },
+        "organogenesis": {
+          "stage": "48-72h",
+          "title": "Organogenesis",
+          "description": "Development of organ systems"
+        },
+        "differentiation": {
+          "stage": "72-96h",
+          "title": "Differentiation",
+          "description": "Advanced cellular specialization"
+        },
+        "hatching": {
+          "stage": "96-120h",
+          "title": "Hatching",
+          "description": "Free-swimming larva fully formed"
+        }
+      }
+    },
+    "applications": {
+      "title": "Test Applications",
+      "subtitle": "Our zebrafish assays cover a wide range of toxicological evaluations for different industries and needs.",
+      "acute": {
+        "title": "Acute Toxicity",
+        "description": "Rapid assessment of immediate toxic effects",
+        "duration": "24-48h"
+      },
+      "neuro": {
+        "title": "Neurotoxicity",
+        "description": "Analysis of effects on the nervous system",
+        "duration": "48-72h"
+      },
+      "cardio": {
+        "title": "Cardiotoxicity",
+        "description": "Assessment of cardiovascular impacts",
+        "duration": "24-96h"
+      },
+      "hepato": {
+        "title": "Hepatotoxicity",
+        "description": "Liver toxicity testing",
+        "duration": "48-120h"
+      },
+      "oxidative": {
+        "title": "Oxidative Stress",
+        "description": "Measurement of oxidative cellular damage",
+        "duration": "24-72h"
+      },
+      "eco": {
+        "title": "Ecotoxicity",
+        "description": "Environmental impact of substances",
+        "duration": "72-120h"
+      }
+    },
+    "3rs": {
+      "title": "3Rs Principles",
+      "subtitle": "Our commitment to ethical research strictly follows the international 3Rs principles for animal welfare.",
+      "reduce": {
+        "title": "Reduce",
+        "description": "Minimize the number of animals used through advanced statistical methods and optimized experimental design."
+      },
+      "refine": {
+        "title": "Refine",
+        "description": "Improve procedures to minimize any discomfort or stress, using embryos in early developmental stages."
+      },
+      "replace": {
+        "title": "Replace",
+        "description": "Replace traditional models with more ethical and equally effective alternatives, such as the zebrafish model."
+      }
+    },
+    "cta2": {
+      "title": "Interested in using the zebrafish model?",
+      "subtitle": "Our team is ready to develop customized protocols for your specific research needs.",
+      "specialist": "Consult Specialist",
+      "services": "See Our Services"
+    }
+  },
+  "blog": {
+    "title": "Blog",
+    "subtitle": "Articles, news and insights about alternative toxicology and experimental models",
+    "categories": {
+      "all": "All",
+      "research": "Research",
+      "zebrafish": "Zebrafish",
+      "toxicology": "Toxicology"
+    },
+    "featured": "Featured",
+    "readTime": "min read",
+    "readMore": "Read More",
+    "searchPlaceholder": "Search articles...",
+    "noResults": "No articles found.",
+    "relatedPosts": "Related Articles",
+    "shareArticle": "Share Article",
+    "byAuthor": "by",
+    "posts": {
+      "post1": {
+        "title": "Zebrafish: The Future of Toxicological Testing",
+        "excerpt": "Discover how the zebrafish model is revolutionizing the safety assessment of chemical and pharmaceutical products.",
+        "content": "The zebrafish (Danio rerio) has established itself as an experimental model of extreme importance..."
+      },
+      "post2": {
+        "title": "3Rs Principles in Modern Research",
+        "excerpt": "How the principles of Reduce, Refine and Replace are shaping the future of ethical research.",
+        "content": "The 3Rs principles represent a fundamental ethical approach in scientific research..."
+      },
+      "post3": {
+        "title": "Neurotoxicity Testing with Zebrafish",
+        "excerpt": "Advanced methodologies for assessing neurological effects using zebrafish embryos.",
+        "content": "Neurotoxicity is a growing concern in the development of new compounds..."
+      },
+      "post4": {
+        "title": "Good Laboratory Practices (GLP) in Biotoxicology",
+        "excerpt": "Ensuring quality and reliability in toxicological testing through rigorous protocols.",
+        "content": "Good Laboratory Practices are essential to ensure quality and reliability..."
+      },
+      "post5": {
+        "title": "Zebrafish Model vs. Traditional Methods",
+        "excerpt": "Detailed comparison between the zebrafish model and traditional toxicological testing methods.",
+        "content": "A comparative analysis between different testing methodologies reveals significant advantages..."
+      },
+      "post6": {
+        "title": "Ecotoxicology: Assessing Environmental Impacts",
+        "excerpt": "How ecotoxicological testing with zebrafish helps protect our aquatic ecosystems.",
+        "content": "Protecting aquatic ecosystems is fundamental for environmental sustainability..."
+      }
+    },
+    "heroSection": {
+      "title": "NexusBioTox Blog",
+      "subtitle": "Insights, research and updates on the future of alternative toxicology",
+      "searchLabel": "Search",
+      "filterLabel": "Filter by category"
+    },
+    "tags": {
+      "popular": "Popular Tags",
+      "zebrafish": "Zebrafish",
+      "toxicology": "Toxicology",
+      "3rs": "3Rs",
+      "glp": "GLP",
+      "neurotoxic": "Neurotoxic",
+      "ethical": "Ethical"
+    },
+    "recentArticles": "Recent Articles",
+    "filters": "Filters",
+    "loadMore": "Load More Articles",
+    "newsletter": {
+      "title": "Subscribe to Our Newsletter",
+      "subtitle": "Get the latest news, research and insights about biotoxicology directly in your email.",
+      "placeholder": "Your best email",
+      "subscribe": "Subscribe",
+      "disclaimer": "We promise not to send spam. Cancel anytime."
+    }
+  },
+  "footer": {
+    "quickLinks": "Quick Links",
+    "contact": "Contacts",
+    "company": "Company",
+    "services": "Services",
+    "support": "Support",
+    "allRightsReserved": "All rights reserved.",
+    "privacyPolicy": "Privacy Policy",
+    "termsOfService": "Terms of Service"
+  },
+  "aboutUs": {
+    "hero": {
+      "title": "About NexusBioTox",
+      "description": "Promoting innovation in pre-clinical toxicology through validated alternative methods, delivering reliable, ethical and accessible results."
+    },
+    "origin": {
+      "title": "Our Origin",
+      "description1": "NexusBioTox is a science and technology-based startup specialized in pre-clinical toxicological assessment using alternative animal models, such as Danio rerio (zebrafish), Drosophila melanogaster (fruit fly), Artemia salina and planarians.",
+      "description2": "Founded in 2024 by Dr. Jerusa de Amorim Oliveira, the company emerged with the objective of offering faster, more accessible, ethical and scientifically robust tests, aligned with national and international regulatory guidelines.",
+      "stats": {
+        "lab": "90m²",
+        "labDesc": "Equipped Laboratory",
+        "founded": "2024",
+        "foundedDesc": "Year Founded",
+        "reduction": "90%",
+        "reductionDesc": "Time Reduction",
+        "models": "4",
+        "modelsDesc": "Alternative Models"
+      }
+    },
+    "purpose": {
+      "title": "Purpose, Future Vision and Principles",
+      "subtitle": "Our philosophy and fundamental guidelines that guide every decision and action in our scientific journey.",
+      "mission": {
+        "title": "Our Purpose",
+        "description": "To revolutionize pre-clinical toxicological assessment through validated alternative methods, promoting ethical, sustainable and accessible science that benefits companies, researchers and society. We connect scientific innovation with social responsibility, reducing the use of vertebrate animals and democratizing access to high-quality testing."
+      },
+      "vision": {
+        "title": "Future Vision",
+        "description": "To be recognized nationally and internationally as a reference in alternative methods for toxicological assessment, leading the transition to more sustainable, ethical and efficient research. Contributing to a scientific ecosystem that values responsible innovation and regional development."
+      },
+      "principles": {
+        "title": "Our Principles",
+        "description": "We base our actions on the pillars of scientific ethics, constant innovation, sustainability, accessibility and commitment to training and social impact. We rigorously follow the 3Rs principles and best practices in responsible research."
+      }
+    },
+    "values": {
+      "ethicsTitle": "Scientific Ethics",
+      "ethicsDesc": "Commitment to the 3Rs principles (Reduction, Refinement and Replacement of vertebrate animal use).",
+      "innovationTitle": "Constant Innovation",
+      "innovationDesc": "Development of new protocols and integration with emerging technologies.",
+      "sustainabilityTitle": "Sustainability",
+      "sustainabilityDesc": "Solutions that respect the environment and reduce laboratory impacts.",
+      "accessibilityTitle": "Accessibility",
+      "accessibilityDesc": "Democratization of toxicological testing with reduced costs and agile delivery.",
+      "impactTitle": "Training and Social Impact",
+      "impactDesc": "Knowledge generation, student training and strengthening of regional science."
+    },
+    "infrastructure": {
+      "title": "Infrastructure and Laboratories",
+      "description": "We have specialized laboratories with state-of-the-art infrastructure: microscopes, spectrophotometers, BOD incubators, aquariums, autoclaves, gas analysis systems and much more. The environments are climate-controlled, automated and monitored.",
+      "labs": {
+        "microbiology": "Microbiology",
+        "microbiologyDesc": "Laboratory specialized in microbiological analysis",
+        "nanotechnology": "NanoTechnology",
+        "nanotechnologyDesc": "Safety-by-design development",
+        "nanobiotech": "NanoBioTechnology",
+        "nanobiotechDesc": "Nanobiotechnology research laboratory",
+        "animalExp": "Animal Experimentation",
+        "animalExpDesc": "Laboratory for alternative models",
+        "behavioralAnalysis": "Behavioral Analysis",
+        "behavioralAnalysisDesc": "Studio for behavioral analysis",
+        "biochemicalAnalysis": "Biochemical Analysis",
+        "biochemicalAnalysisDesc": "Stations for redox biology"
+      }
+    },
+    "scientificTeam": {
+      "title": "Scientific Team",
+      "description": "Our team consists of doctors and specialists with extensive experience in experimental toxicology, cell biology, genetics, physics and biotechnology. We work in a multidisciplinary and integrated manner, ensuring technical excellence and continuous innovation.",
+      "academicStructure": {
+        "title": "Academic Structure",
+        "description": "Our team also works in human resource training, supervising undergraduate and graduate students, offering paid internships and scientific initiation scholarships, contributing to the development of the next generation of toxicology researchers."
+      },
+      "members": {
+        "jerusa": {
+          "name": "Dr. Jerusa Oliveira",
+          "role": "Founder | Biologist",
+          "lattes": "Lattes CV"
+        },
+        "anielle": {
+          "name": "Dr. Anielle C.A. Silva",
+          "role": "CFO & Operations | Physicist",
+          "lattes": "Lattes CV"
+        },
+        "lucas": {
+          "name": "Dr. Lucas Anhezini",
+          "role": "Chief Scientist | Biologist",
+          "lattes": "Lattes CV"
+        }
+      }
+    },
+    "technicalSupport": {
+      "title": "Technical Support",
+      "description": "Our technical support team consists of qualified professionals who ensure operational excellence in laboratories and specialized support at all stages of the processes.",
+      "members": {
+        "emilly": {
+          "name": "Emilly V. Souza",
+          "role": "Zootechnician",
+          "lattes": "Lattes CV"
+        },
+        "luciana": {
+          "name": "Luciana Floresta",
+          "role": "Biologist",
+          "lattes": "Lattes CV"
+        },
+        "francisco": {
+          "name": "Francisco Rubens",
+          "role": "Biologist",
+          "lattes": "Lattes CV"
+        },
+        "larissa": {
+          "name": "Larissa Almeida",
+          "role": "Pharmacist",
+          "lattes": "Lattes CV"
+        }
+      }
+    },
+    "commitments": {
+      "title": "Commitment to the Future",
+      "description": "In addition to serving companies in the pharmaceutical, agrochemical, nanotechnology and cosmetic sectors, we seek to positively impact society:",
+      "list": [
+        "Reducing the use of mammals in research",
+        "Creating qualified jobs in Alagoas",
+        "Training undergraduate and graduate students",
+        "Stimulating scientific vocations with internships and scholarships",
+        "Contributing to public health and environmental safety"
+      ]
+    },
+    "partnerships": {
+      "title": "Our Partnerships",
+      "description": "We collaborate with renowned institutions and innovation programs to strengthen research and scientific development.",
+      "list": [
+        {
+          "name": "Federal University of Alagoas (UFAL)",
+          "description": "Campus of Engineering and Agricultural Sciences"
+        },
+        {
+          "name": "CNPq",
+          "description": "National Council for Scientific and Technological Development"
+        },
+        {
+          "name": "StartupNE",
+          "description": "Northeast innovation program"
+        },
+        {
+          "name": "Catalisa ICT",
+          "description": "ICT acceleration program"
+        },
+        {
+          "name": "Sebrae-AL",
+          "description": "Brazilian Service for Support to Micro and Small Enterprises"
+        }
+      ]
+    },
+    "cta": {
+      "title": "Ready to learn more about our services?",
+      "description": "Contact us and discover how we can help with your research and development projects.",
+      "contactButton": "Contact Us",
+      "servicesButton": "Our Services"
+    },
+    "altText": {
+      "memberPhoto": "Photo of",
+      "partnerLogo": "Logo"
+    }
+  }
+}

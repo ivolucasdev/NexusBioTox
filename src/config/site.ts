@@ -26,7 +26,7 @@ export const siteConfig = {
     { name: 'O Modelo', href: '/modelo', description: 'Saiba mais sobre o zebrafish' },
     { name: 'Serviços', href: '/servicos', description: 'Nossos serviços de toxicologia' },
     { name: 'Blog', href: '/blog', description: 'Artigos e novidades' },
-    { name: 'Contato', href: '/contato', description: 'Entre em contato conosco' },
+    { name: 'Contato', href: '/contatos', description: 'Entre em contato conosco' },
   ],
   
   // Services

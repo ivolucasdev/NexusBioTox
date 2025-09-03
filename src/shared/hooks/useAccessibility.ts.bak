@@ -1,0 +1,48 @@
+﻿import { useCallback } from 'react';
+
+/**
+ * useAccessibility
+ * - skipToContent: foca o elemento principal (id 'main' por padrão) para suportar 'skip link'.
+ * - trapFocus: implementação mínima para trancar foco dentro de um container (modal).
+ */
+export function useAccessibility() {
+  const skipToContent = useCallback((id = 'main') => {
+    if (typeof document === 'undefined') return;
+    const el = document.getElementById(id);
+    if (el) {
+      el.setAttribute('tabindex', '-1');
+      (el as HTMLElement).focus();
+      el.removeAttribute('tabindex');
+    }
+  }, []);
+
+  const trapFocus = useCallback((container: HTMLElement | null) => {
+    if (!container) return () => {};
+    const focusable = Array.from(
+      container.querySelectorAll<HTMLElement>('a[href], button, textarea, input, select, [tabindex]:not([tabindex="-1"])')
+    );
+    if (focusable.length === 0) return () => {};
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    function handleKey(e: KeyboardEvent) {
+      if (e.key !== 'Tab') return;
+      if (e.shiftKey) {
+        if (document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else {
+        if (document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    }
+
+    container.addEventListener('keydown', handleKey as any);
+    return () => container.removeEventListener('keydown', handleKey as any);
+  }, []);
+
+  return { skipToContent, trapFocus };
+}

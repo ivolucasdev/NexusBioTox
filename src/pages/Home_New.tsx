@@ -66,7 +66,7 @@ const Home: React.FC = () => {
             relevante para a pesquisa biomédica.
           </p>
           
-          <button className="border-2 border-white text-white hover:bg-white hover:text-secondary-900 px-8 py-4 rounded-lg text-lg font-semibold transition-all duration-300 inline-flex items-center group">
+          <button className="border-2 border-white text-white hover:bg-white hover:text-nexus-900 px-8 py-4 rounded-lg text-lg font-semibold transition-all duration-300 inline-flex items-center group">
             QUERO TESTAR MEUS PRODUTOS
             <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform duration-200" />
           </button>
@@ -81,7 +81,7 @@ const Home: React.FC = () => {
       </section>
 
       {/* Partners Section - Logo strip */}
-      <section className="py-12 bg-white border-b border-secondary-100">
+      <section className="py-12 bg-white border-b border-nexus-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap justify-center items-center gap-8 md:gap-12 opacity-60 hover:opacity-100 transition-opacity duration-300">
             {partners.map((partner, index) => (
@@ -103,7 +103,7 @@ const Home: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             {/* Left Column - Content */}
             <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-secondary-900 mb-8">
+              <h2 className="text-3xl md:text-4xl font-bold text-nexus-900 mb-8">
                 Sobre o Zebrafish
               </h2>
               
@@ -116,8 +116,8 @@ const Home: React.FC = () => {
                       onClick={() => setActiveTab(tab.id)}
                       className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
                         activeTab === tab.id
-                          ? 'bg-primary-800 text-white'
-                          : 'bg-secondary-100 text-secondary-700 hover:bg-secondary-200'
+                          ? 'bg-nexus-800 text-white'
+                          : 'bg-nexus-100 text-nexus-700 hover:bg-nexus-200'
                       }`}
                     >
                       {tab.title}
@@ -132,7 +132,7 @@ const Home: React.FC = () => {
                       key={tab.id}
                       className={`${activeTab === tab.id ? 'block' : 'hidden'} animate-fade-in`}
                     >
-                      <p className="text-lg text-secondary-700 leading-relaxed">
+                      <p className="text-lg text-nexus-700 leading-relaxed">
                         {tab.content}
                       </p>
                     </div>
@@ -141,13 +141,13 @@ const Home: React.FC = () => {
               </div>
               
               <div className="space-y-4 mb-8">
-                <p className="text-secondary-700 leading-relaxed">
+                <p className="text-nexus-700 leading-relaxed">
                   O zebrafish apresenta <strong>ciclo de vida rápido</strong>, permitindo 
                   observações completas em questão de dias. Sua <strong>fácil manipulação</strong> e 
                   transparência dos embriões facilitam a visualização direta dos efeitos 
                   dos compostos testados.
                 </p>
-                <p className="text-secondary-700 leading-relaxed">
+                <p className="text-nexus-700 leading-relaxed">
                   Este modelo oferece uma <strong>alternativa ética e eficiente</strong> aos 
                   testes tradicionais, seguindo os princípios dos 3Rs: Reduzir, Refinar e Substituir.
                 </p>
@@ -155,7 +155,7 @@ const Home: React.FC = () => {
               
               <Link
                 to="/modelo"
-                className="inline-flex items-center text-primary-800 hover:text-primary-600 font-semibold group"
+                className="inline-flex items-center text-nexus-800 hover:text-nexus-600 font-semibold group"
               >
                 SAIBA MAIS SOBRE O MODELO
                 <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform duration-200" />
@@ -169,7 +169,7 @@ const Home: React.FC = () => {
                 alt="Embriões de zebrafish em desenvolvimento - Modelo alternativo para testes toxicológicos"
                 className="w-full h-auto rounded-2xl shadow-xl"
               />
-              <div className="absolute -bottom-6 -left-6 w-32 h-32 bg-primary-100 rounded-full opacity-20"></div>
+              <div className="absolute -bottom-6 -left-6 w-32 h-32 bg-nexus-100 rounded-full opacity-20"></div>
               <div className="absolute -top-6 -right-6 w-24 h-24 bg-accent-100 rounded-full opacity-20"></div>
             </div>
           </div>
@@ -180,27 +180,27 @@ const Home: React.FC = () => {
       <section className="py-20 bg-secondary-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-secondary-900 mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-nexus-900 mb-4">
               Nossos Serviços
             </h2>
-            <p className="text-xl text-secondary-600 max-w-3xl mx-auto">
+            <p className="text-xl text-nexus-600 max-w-3xl mx-auto">
               Oferecemos soluções completas em toxicologia usando modelo alternativo de zebrafish
             </p>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
             <div className="bg-white rounded-xl p-8 shadow-md hover:shadow-lg transition-shadow duration-300">
-              <div className="w-16 h-16 bg-primary-100 rounded-lg flex items-center justify-center mb-6 mx-auto">
-                <Beaker className="h-8 w-8 text-primary-800" />
+              <div className="w-16 h-16 bg-nexus-100 rounded-lg flex items-center justify-center mb-6 mx-auto">
+                <Beaker className="h-8 w-8 text-nexus-800" />
               </div>
-              <h3 className="text-xl font-bold text-secondary-900 mb-4 text-center">N-TOX</h3>
-              <p className="text-secondary-600 text-center mb-6">
+              <h3 className="text-xl font-bold text-nexus-900 mb-4 text-center">N-TOX</h3>
+              <p className="text-nexus-600 text-center mb-6">
                 Avaliação completa da toxicidade geral de substâncias químicas e produtos farmacêuticos.
               </p>
               <div className="text-center">
                 <Link
                   to="/servicos"
-                  className="text-primary-800 hover:text-primary-600 font-semibold inline-flex items-center group"
+                  className="text-nexus-800 hover:text-nexus-600 font-semibold inline-flex items-center group"
                 >
                   Saiba mais
                   <ArrowRight className="ml-1 h-4 w-4 group-hover:translate-x-1 transition-transform duration-200" />
@@ -209,17 +209,17 @@ const Home: React.FC = () => {
             </div>
             
             <div className="bg-white rounded-xl p-8 shadow-md hover:shadow-lg transition-shadow duration-300">
-              <div className="w-16 h-16 bg-primary-100 rounded-lg flex items-center justify-center mb-6 mx-auto">
-                <Microscope className="h-8 w-8 text-primary-800" />
+              <div className="w-16 h-16 bg-nexus-100 rounded-lg flex items-center justify-center mb-6 mx-auto">
+                <Microscope className="h-8 w-8 text-nexus-800" />
               </div>
-              <h3 className="text-xl font-bold text-secondary-900 mb-4 text-center">N-NeuroTox</h3>
-              <p className="text-secondary-600 text-center mb-6">
+              <h3 className="text-xl font-bold text-nexus-900 mb-4 text-center">N-NeuroTox</h3>
+              <p className="text-nexus-600 text-center mb-6">
                 Análise especializada de efeitos neurotóxicos usando modelos avançados de zebrafish.
               </p>
               <div className="text-center">
                 <Link
                   to="/servicos"
-                  className="text-primary-800 hover:text-primary-600 font-semibold inline-flex items-center group"
+                  className="text-nexus-800 hover:text-nexus-600 font-semibold inline-flex items-center group"
                 >
                   Saiba mais
                   <ArrowRight className="ml-1 h-4 w-4 group-hover:translate-x-1 transition-transform duration-200" />
@@ -228,17 +228,17 @@ const Home: React.FC = () => {
             </div>
             
             <div className="bg-white rounded-xl p-8 shadow-md hover:shadow-lg transition-shadow duration-300">
-              <div className="w-16 h-16 bg-primary-100 rounded-lg flex items-center justify-center mb-6 mx-auto">
-                <Leaf className="h-8 w-8 text-primary-800" />
+              <div className="w-16 h-16 bg-nexus-100 rounded-lg flex items-center justify-center mb-6 mx-auto">
+                <Leaf className="h-8 w-8 text-nexus-800" />
               </div>
-              <h3 className="text-xl font-bold text-secondary-900 mb-4 text-center">N-EcoTox</h3>
-              <p className="text-secondary-600 text-center mb-6">
+              <h3 className="text-xl font-bold text-nexus-900 mb-4 text-center">N-EcoTox</h3>
+              <p className="text-nexus-600 text-center mb-6">
                 Estudos de impacto ambiental e avaliação de riscos ecológicos completos.
               </p>
               <div className="text-center">
                 <Link
                   to="/servicos"
-                  className="text-primary-800 hover:text-primary-600 font-semibold inline-flex items-center group"
+                  className="text-nexus-800 hover:text-nexus-600 font-semibold inline-flex items-center group"
                 >
                   Saiba mais
                   <ArrowRight className="ml-1 h-4 w-4 group-hover:translate-x-1 transition-transform duration-200" />
@@ -250,7 +250,7 @@ const Home: React.FC = () => {
           <div className="text-center">
             <Link
               to="/servicos"
-              className="bg-primary-800 hover:bg-primary-700 text-white px-8 py-4 rounded-lg font-semibold transition-colors duration-200 inline-flex items-center group"
+              className="bg-nexus-800 hover:bg-nexus-700 text-white px-8 py-4 rounded-lg font-semibold transition-colors duration-200 inline-flex items-center group"
             >
               VER TODOS OS SERVIÇOS
               <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform duration-200" />
@@ -265,10 +265,10 @@ const Home: React.FC = () => {
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
             Pronto para revolucionar seus estudos toxicológicos?
           </h2>
-          <p className="text-xl text-primary-100 mb-8">
+          <p className="text-xl text-nexus-100 mb-8">
             Entre em contato conosco e descubra como o modelo zebrafish pode acelerar sua pesquisa.
           </p>
-          <button className="border-2 border-white text-white hover:bg-white hover:text-primary-800 px-8 py-4 rounded-lg text-lg font-semibold transition-all duration-300 inline-flex items-center group">
+          <button className="border-2 border-white text-white hover:bg-white hover:text-nexus-800 px-8 py-4 rounded-lg text-lg font-semibold transition-all duration-300 inline-flex items-center group">
             INICIAR CONVERSA
             <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform duration-200" />
           </button>

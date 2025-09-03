@@ -21,7 +21,7 @@ const Header: React.FC = () => {
           {/* Logo */}
           <div className="flex-shrink-0">
             <Link to="/" className="flex items-center space-x-3">
-              <div className="text-2xl font-bold text-primary-700">
+              <div className="text-2xl font-bold text-nexus-700">
                 NexusBioTox
               </div>
             </Link>
@@ -33,7 +33,7 @@ const Header: React.FC = () => {
               <Link
                 key={item.name}
                 to={item.href}
-                className="text-secondary-700 hover:text-primary-700 text-sm font-medium transition-colors duration-200"
+                className="text-nexus-700 hover:text-nexus-700 text-sm font-medium transition-colors duration-200"
               >
                 {item.name}
               </Link>
@@ -44,7 +44,7 @@ const Header: React.FC = () => {
           <div className="md:hidden">
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="inline-flex items-center justify-center p-2 rounded-md text-secondary-700 hover:text-secondary-900 hover:bg-secondary-50 focus:outline-none"
+              className="inline-flex items-center justify-center p-2 rounded-md text-nexus-700 hover:text-nexus-900 hover:bg-secondary-50 focus:outline-none"
             >
               {isMenuOpen ? (
                 <X className="block h-6 w-6" />
@@ -57,13 +57,13 @@ const Header: React.FC = () => {
 
         {/* Mobile Navigation */}
         {isMenuOpen && (
-          <div className="md:hidden border-t border-secondary-200">
+          <div className="md:hidden border-t border-nexus-200">
             <div className="px-2 pt-2 pb-3 space-y-1 bg-white">
               {navigation.map((item) => (
                 <Link
                   key={item.name}
                   to={item.href}
-                  className="text-secondary-700 hover:text-secondary-900 hover:bg-secondary-50 block px-3 py-3 rounded-md text-base font-medium transition-colors duration-200"
+                  className="text-nexus-700 hover:text-nexus-900 hover:bg-secondary-50 block px-3 py-3 rounded-md text-base font-medium transition-colors duration-200"
                   onClick={() => setIsMenuOpen(false)}
                 >
                   {item.name}

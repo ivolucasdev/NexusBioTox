@@ -1,55 +1,43 @@
-export interface BlogPost {
-  id: string;
-  title: string;
-  slug: string;
-  content: string;
-  excerpt: string;
-  featuredImage?: string;
-  category: string;
-  tags: string[];
-  status: 'draft' | 'published';
-  metaTitle?: string;
-  metaDescription?: string;
-  createdAt: Date;
-  updatedAt: Date;
+import { LucideIcon } from 'lucide-react';
+
+export interface NavigationItem {
+  href: string;
+  label: string;
+  isActive?: boolean;
 }
 
-export interface Service {
-  id: string;
+export interface TestType {
   name: string;
+  icon: LucideIcon;
+  color: string;
   description: string;
-  features: string[];
-  price?: string;
-  images: string[];
-  category: string;
-  status: 'active' | 'inactive';
-  createdAt: Date;
-  updatedAt: Date;
+  image?: string;
+  detailsLink?: string;
 }
 
-export interface Category {
-  id: string;
+export interface Partner {
   name: string;
-  slug: string;
-  description?: string;
+  color: string;
+  logo?: string;
 }
 
-export interface ContactForm {
+export interface ContactInfo {
+  email: string;
+  phone: string;
+  location: string;
+}
+
+export interface SocialLinks {
+  linkedin?: string;
+  instagram?: string;
+  twitter?: string;
+  facebook?: string;
+}
+
+export interface CompanyInfo {
   name: string;
-  email: string;
-  phone?: string;
-  subject: string;
-  message: string;
-}
-
-export interface NewsletterForm {
-  email: string;
-}
-
-export interface User {
-  id: string;
-  name: string;
-  email: string;
-  role: 'admin' | 'editor';
-  createdAt: Date;
+  tagline: string;
+  description: string;
+  contact: ContactInfo;
+  social?: SocialLinks;
 }

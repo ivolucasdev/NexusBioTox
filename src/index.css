@@ -1,3 +1,38 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root{
+  --nexus-blue: #005B96;
+  --nexus-green: #4CAF50;
+  --nexus-gray: #555555;
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body { @apply bg-white text-[var(--nexus-gray)]; font-family: 'Open Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; }
+  h1,h2,h3,h4,h5{ font-family: 'Montserrat', 'Segoe UI', Roboto, Arial; color: var(--nexus-blue); }
+}
+
+@layer components {
+  .btn-primary{
+    @apply inline-flex items-center justify-center px-4 py-2 rounded-md text-white;
+    background-color: var(--nexus-green);
+  }
+  .btn-outline{
+    @apply inline-flex items-center justify-center px-4 py-2 rounded-md text-[var(--nexus-blue)] border;
+    border-color: var(--nexus-blue);
+    background-color: transparent;
+  }
+  .sr-only{ position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .skip-link{ position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
+  .skip-link:focus{ left: 1rem; top: 1rem; width: auto; height: auto; background: white; padding: 0.5rem 1rem; border-radius: 4px; z-index: 9999; }
+}
+
+/* small accessibility utilities */
+.focus-outline:focus{ outline: 3px solid var(--nexus-blue); outline-offset: 2px; }
+
+/* gradient background for hero */
+.bg-nexus-gradient{
+  background: linear-gradient(90deg, var(--nexus-blue) 0%, rgba(0,91,150,0.85) 35%, var(--nexus-green) 100%);
+}

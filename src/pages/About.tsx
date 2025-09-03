@@ -52,11 +52,11 @@ const About: React.FC = () => {
       <section className="bg-gradient-to-br from-primary-50 to-secondary-100 py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
-            <h1 className="text-4xl md:text-6xl font-bold text-secondary-900 mb-6">
+            <h1 className="text-4xl md:text-6xl font-bold text-nexus-900 mb-6">
               Sobre a
-              <span className="text-primary-600 block">NexusBioTox</span>
+              <span className="text-nexus-600 block">NexusBioTox</span>
             </h1>
-            <p className="text-xl text-secondary-700 mb-8 max-w-3xl mx-auto">
+            <p className="text-xl text-nexus-700 mb-8 max-w-3xl mx-auto">
               Pioneiros em biotoxicologia, combinamos ciência de ponta com experiência 
               prática para oferecer soluções analíticas de excelência.
             </p>
@@ -69,33 +69,33 @@ const About: React.FC = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-secondary-900 mb-6">
+              <h2 className="text-3xl md:text-4xl font-bold text-nexus-900 mb-6">
                 Nossa Missão
               </h2>
-              <p className="text-lg text-secondary-600 mb-6">
+              <p className="text-lg text-nexus-600 mb-6">
                 Fornecer análises toxicológicas de alta qualidade que contribuam para 
                 o avanço da ciência e a proteção da saúde humana e ambiental.
               </p>
-              <p className="text-lg text-secondary-600 mb-8">
+              <p className="text-lg text-nexus-600 mb-8">
                 Através de metodologias inovadoras e rigorosos padrões de qualidade, 
                 buscamos ser referência nacional e internacional em biotoxicologia.
               </p>
               <div className="grid grid-cols-2 gap-6">
                 <div>
-                  <h4 className="text-2xl font-bold text-primary-600 mb-2">15+</h4>
-                  <p className="text-secondary-600">Anos de experiência</p>
+                  <h4 className="text-2xl font-bold text-nexus-600 mb-2">15+</h4>
+                  <p className="text-nexus-600">Anos de experiência</p>
                 </div>
                 <div>
-                  <h4 className="text-2xl font-bold text-primary-600 mb-2">500+</h4>
-                  <p className="text-secondary-600">Projetos realizados</p>
+                  <h4 className="text-2xl font-bold text-nexus-600 mb-2">500+</h4>
+                  <p className="text-nexus-600">Projetos realizados</p>
                 </div>
                 <div>
-                  <h4 className="text-2xl font-bold text-primary-600 mb-2">50+</h4>
-                  <p className="text-secondary-600">Colaboradores</p>
+                  <h4 className="text-2xl font-bold text-nexus-600 mb-2">50+</h4>
+                  <p className="text-nexus-600">Colaboradores</p>
                 </div>
                 <div>
-                  <h4 className="text-2xl font-bold text-primary-600 mb-2">100%</h4>
-                  <p className="text-secondary-600">Certificada</p>
+                  <h4 className="text-2xl font-bold text-nexus-600 mb-2">100%</h4>
+                  <p className="text-nexus-600">Certificada</p>
                 </div>
               </div>
             </div>
@@ -114,10 +114,10 @@ const About: React.FC = () => {
       <section className="py-20 bg-secondary-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-secondary-900 mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-nexus-900 mb-4">
               Nossos Valores
             </h2>
-            <p className="text-xl text-secondary-600 max-w-2xl mx-auto">
+            <p className="text-xl text-nexus-600 max-w-2xl mx-auto">
               Princípios que guiam nossa atuação e definem nossa identidade.
             </p>
           </div>
@@ -125,13 +125,13 @@ const About: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {values.map((value, index) => (
               <div key={index} className="bg-white rounded-lg p-6 shadow-lg hover:shadow-xl transition-shadow duration-300">
-                <div className="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <value.icon className="h-8 w-8 text-primary-600" />
+                <div className="w-16 h-16 bg-nexus-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <value.icon className="h-8 w-8 text-nexus-600" />
                 </div>
-                <h3 className="text-xl font-semibold text-secondary-900 mb-3 text-center">
+                <h3 className="text-xl font-semibold text-nexus-900 mb-3 text-center">
                   {value.title}
                 </h3>
-                <p className="text-secondary-600 text-center">
+                <p className="text-nexus-600 text-center">
                   {value.description}
                 </p>
               </div>
@@ -144,10 +144,10 @@ const About: React.FC = () => {
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-secondary-900 mb-4">
+            <h2 className="text-3xl md:text-4xl font-bold text-nexus-900 mb-4">
               Nossa Equipe
             </h2>
-            <p className="text-xl text-secondary-600 max-w-2xl mx-auto">
+            <p className="text-xl text-nexus-600 max-w-2xl mx-auto">
               Profissionais altamente qualificados e dedicados à excelência científica.
             </p>
           </div>
@@ -160,13 +160,13 @@ const About: React.FC = () => {
                   alt={member.name}
                   className="w-48 h-48 rounded-full mx-auto mb-6 object-cover shadow-lg"
                 />
-                <h3 className="text-xl font-semibold text-secondary-900 mb-2">
+                <h3 className="text-xl font-semibold text-nexus-900 mb-2">
                   {member.name}
                 </h3>
-                <p className="text-primary-600 font-medium mb-3">
+                <p className="text-nexus-600 font-medium mb-3">
                   {member.role}
                 </p>
-                <p className="text-secondary-600">
+                <p className="text-nexus-600">
                   {member.description}
                 </p>
               </div>
@@ -176,18 +176,18 @@ const About: React.FC = () => {
       </section>
 
       {/* History Section */}
-      <section className="py-20 bg-primary-600">
+      <section className="py-20 bg-nexus-600">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center text-white">
             <h2 className="text-3xl md:text-4xl font-bold mb-6">
               Nossa História
             </h2>
-            <p className="text-xl text-primary-100 mb-8 max-w-3xl mx-auto">
+            <p className="text-xl text-nexus-100 mb-8 max-w-3xl mx-auto">
               Fundada em 2008, a NexusBioTox nasceu da visão de criar um laboratório 
               de referência em biotoxicologia no Brasil. Desde então, temos crescido 
               constantemente, expandindo nossos serviços e capacidades.
             </p>
-            <p className="text-lg text-primary-100 max-w-3xl mx-auto">
+            <p className="text-lg text-nexus-100 max-w-3xl mx-auto">
               Hoje, somos reconhecidos como um dos principais centros de pesquisa 
               e análise em biotoxicologia da América Latina, com parcerias estratégicas 
               internacionais e contribuições significativas para o avanço científico.

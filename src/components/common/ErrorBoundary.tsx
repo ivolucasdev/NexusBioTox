@@ -47,18 +47,18 @@ class ErrorBoundary extends Component<Props, State> {
               <AlertTriangle className="h-10 w-10 text-red-600" />
             </div>
             
-            <h1 className="text-2xl font-bold text-secondary-900 mb-4">
+            <h1 className="text-2xl font-bold text-nexus-900 mb-4">
               Oops! Algo deu errado
             </h1>
             
-            <p className="text-secondary-600 mb-8">
+            <p className="text-nexus-600 mb-8">
               Encontramos um erro inesperado. Nossa equipe foi notificada e está trabalhando para resolver o problema.
             </p>
             
             <div className="space-y-3">
               <button
                 onClick={this.handleRefresh}
-                className="w-full bg-primary-800 hover:bg-primary-700 text-white px-6 py-3 rounded-lg font-semibold transition-colors duration-200 flex items-center justify-center"
+                className="w-full bg-nexus-800 hover:bg-nexus-700 text-white px-6 py-3 rounded-lg font-semibold transition-colors duration-200 flex items-center justify-center"
               >
                 <RefreshCw className="h-5 w-5 mr-2" />
                 Tentar Novamente
@@ -66,7 +66,7 @@ class ErrorBoundary extends Component<Props, State> {
               
               <button
                 onClick={this.handleGoHome}
-                className="w-full border border-secondary-300 text-secondary-700 hover:bg-secondary-50 px-6 py-3 rounded-lg font-semibold transition-colors duration-200 flex items-center justify-center"
+                className="w-full border border-nexus-300 text-nexus-700 hover:bg-secondary-50 px-6 py-3 rounded-lg font-semibold transition-colors duration-200 flex items-center justify-center"
               >
                 <Home className="h-5 w-5 mr-2" />
                 Voltar ao Início
@@ -75,7 +75,7 @@ class ErrorBoundary extends Component<Props, State> {
             
             {import.meta.env.DEV && this.state.error && (
               <details className="mt-8 text-left">
-                <summary className="cursor-pointer text-sm text-secondary-500 hover:text-secondary-700">
+                <summary className="cursor-pointer text-sm text-nexus-500 hover:text-nexus-700">
                   Detalhes do erro (desenvolvimento)
                 </summary>
                 <pre className="mt-2 text-xs text-red-600 bg-red-50 p-3 rounded overflow-auto">

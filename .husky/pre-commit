@@ -1,0 +1,5 @@
+#!/bin/sh
+. "$(dirname "$0")/_/husky.sh"
+
+npx --no -- prettier --write "src/**/*.{ts,tsx,css,md}"
+npx --no -- eslint --ext .ts,.tsx src/ --fix

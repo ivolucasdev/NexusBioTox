@@ -1,287 +1,337 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Search, Calendar, User, Tag, ArrowRight, Beaker, Microscope, Leaf } from 'lucide-react';
+import { Calendar, Clock, User, ArrowRight, Search, Filter, Fish, FlaskConical, Leaf } from 'lucide-react';
+import { Container, Button } from '../components/ui';
+import { useTranslation } from 'react-i18next';
 
-interface BlogPost {
-  id: string;
-  title: string;
-  excerpt: string;
-  content?: string;
-  author: string;
-  date: string;
-  category: string;
-  tags: string[];
-  image: string;
-  readTime: string;
-}
-
-const Blog: React.FC = () => {
-  const [searchTerm, setSearchTerm] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('todas');
+export const Blog: React.FC = () => {
+  const { t } = useTranslation();
+  const [selectedCategory, setSelectedCategory] = useState<string>('all');
 
   const categories = [
-    { id: 'todas', name: 'Todas as Categorias' },
-    { id: 'pesquisa', name: 'Pesquisa & Desenvolvimento' },
-    { id: 'toxicologia', name: 'Toxicologia' },
-    { id: 'zebrafish', name: 'Zebrafish' },
-    { id: 'biotecnologia', name: 'Biotecnologia' },
-    { id: 'regulatorio', name: 'Regulatório' }
+    { id: 'all', name: t('blog.categories.all'), count: 12 },
+    { id: 'research', name: t('blog.categories.research'), count: 5 },
+    { id: 'zebrafish', name: t('blog.categories.zebrafish'), count: 4 },
+    { id: 'toxicology', name: t('blog.categories.toxicology'), count: 3 }
   ];
 
-  const blogPosts: BlogPost[] = [
+  const blogPosts = [
     {
-      id: '1',
-      title: 'Zebrafish como Modelo Alternativo: Revolucionando os Estudos Toxicológicos',
-      excerpt: 'Descubra como o zebrafish está transformando a avaliação de toxicidade, oferecendo resultados mais rápidos e éticos para a indústria farmacêutica.',
-      author: 'Dr. Ana Silva',
-      date: '2024-01-15',
+      id: 1,
+      title: t('blog.posts.post1.title'),
+      excerpt: t('blog.posts.post1.excerpt'),
+      content: t('blog.posts.post1.content'),
+      author: 'Dr. Maria Silva',
+      date: '2025-01-15',
       category: 'zebrafish',
-      tags: ['modelo alternativo', 'toxicologia', 'ética'],
-      image: '/api/placeholder/600/400',
-      readTime: '8 min'
+      readTime: 8,
+      image: '/placeholder-blog-1.jpg',
+      featured: true
     },
     {
-      id: '2',
-      title: 'Avanços em Neurotoxicidade: Novas Metodologias de Avaliação',
-      excerpt: 'Explore as mais recentes técnicas para avaliar efeitos neurotóxicos usando modelos inovadores e tecnologia de ponta.',
-      author: 'Dr. Carlos Mendes',
-      date: '2024-01-10',
-      category: 'toxicologia',
-      tags: ['neurotoxicidade', 'metodologia', 'inovação'],
-      image: '/api/placeholder/600/400',
-      readTime: '6 min'
+      id: 2,
+      title: t('blog.posts.post2.title'),
+      excerpt: t('blog.posts.post2.excerpt'),
+      content: t('blog.posts.post2.content'),
+      author: 'Dr. João Santos',
+      date: '2025-01-10',
+      category: 'research',
+      readTime: 6,
+      image: '/placeholder-blog-2.jpg',
+      featured: false
     },
     {
-      id: '3',
-      title: 'Sustentabilidade na Pesquisa: Reduzindo o Uso de Animais Experimentais',
-      excerpt: 'Como os modelos alternativos estão contribuindo para uma pesquisa mais sustentável e ética, seguindo os princípios dos 3Rs.',
-      author: 'Dra. Marina Costa',
-      date: '2024-01-05',
-      category: 'pesquisa',
-      tags: ['sustentabilidade', '3Rs', 'ética'],
-      image: '/api/placeholder/600/400',
-      readTime: '5 min'
+      id: 3,
+      title: t('blog.posts.post3.title'),
+      excerpt: t('blog.posts.post3.excerpt'),
+      content: t('blog.posts.post3.content'),
+      author: 'Dra. Ana Costa',
+      date: '2025-01-05',
+      category: 'toxicology',
+      readTime: 10,
+      image: '/placeholder-blog-3.jpg',
+      featured: false
     },
     {
-      id: '4',
-      title: 'Regulamentações Internacionais: O Futuro dos Testes Toxicológicos',
-      excerpt: 'Análise das principais mudanças regulatórias que estão moldando o futuro dos testes de toxicidade no Brasil e no mundo.',
-      author: 'Dr. Roberto Lima',
-      date: '2023-12-28',
-      category: 'regulatorio',
-      tags: ['regulamentação', 'futuro', 'internacional'],
-      image: '/api/placeholder/600/400',
-      readTime: '10 min'
+      id: 4,
+      title: t('blog.posts.post4.title'),
+      excerpt: t('blog.posts.post4.excerpt'),
+      content: t('blog.posts.post4.content'),
+      author: 'Dr. Carlos Lima',
+      date: '2024-12-28',
+      category: 'research',
+      readTime: 7,
+      image: '/placeholder-blog-4.jpg',
+      featured: false
     },
     {
-      id: '5',
-      title: 'Ecotoxicidade: Protegendo o Meio Ambiente com Ciência',
-      excerpt: 'Entenda como os estudos de ecotoxicidade ajudam a proteger nossos ecossistemas e garantir um futuro sustentável.',
-      author: 'Dra. Paula Santos',
-      date: '2023-12-20',
-      category: 'biotecnologia',
-      tags: ['ecotoxicidade', 'meio ambiente', 'sustentabilidade'],
-      image: '/api/placeholder/600/400',
-      readTime: '7 min'
+      id: 5,
+      title: t('blog.posts.post5.title'),
+      excerpt: t('blog.posts.post5.excerpt'),
+      content: t('blog.posts.post5.content'),
+      author: 'Dr. Maria Silva',
+      date: '2024-12-20',
+      category: 'zebrafish',
+      readTime: 9,
+      image: '/placeholder-blog-5.jpg',
+      featured: false
     },
     {
-      id: '6',
-      title: 'Inovações em Biotecnologia: O Papel da IA nos Estudos Toxicológicos',
-      excerpt: 'Como a inteligência artificial está revolucionando a análise de dados toxicológicos e acelerando descobertas científicas.',
-      author: 'Dr. Fernando Oliveira',
-      date: '2023-12-15',
-      category: 'biotecnologia',
-      tags: ['IA', 'inovação', 'análise de dados'],
-      image: '/api/placeholder/600/400',
-      readTime: '9 min'
+      id: 6,
+      title: t('blog.posts.post6.title'),
+      excerpt: t('blog.posts.post6.excerpt'),
+      content: t('blog.posts.post6.content'),
+      author: 'Dra. Ana Costa',
+      date: '2024-12-15',
+      category: 'toxicology',
+      readTime: 11,
+      image: '/placeholder-blog-6.jpg',
+      featured: false
     }
   ];
 
-  const filteredPosts = blogPosts.filter(post => {
-    const matchesSearch = post.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         post.excerpt.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         post.tags.some(tag => tag.toLowerCase().includes(searchTerm.toLowerCase()));
-    const matchesCategory = selectedCategory === 'todas' || post.category === selectedCategory;
-    return matchesSearch && matchesCategory;
-  });
+  const filteredPosts = selectedCategory === 'all' 
+    ? blogPosts 
+    : blogPosts.filter(post => post.category === selectedCategory);
+
+  const featuredPost = blogPosts.find(post => post.featured);
 
   const getCategoryIcon = (category: string) => {
     switch (category) {
-      case 'zebrafish':
-      case 'pesquisa':
-        return <Beaker className="h-5 w-5" />;
-      case 'toxicologia':
-        return <Microscope className="h-5 w-5" />;
-      case 'biotecnologia':
-        return <Leaf className="h-5 w-5" />;
-      default:
-        return <Tag className="h-5 w-5" />;
+      case 'zebrafish': return Fish;
+      case 'toxicology': return FlaskConical;
+      case 'research': return Leaf;
+      default: return FlaskConical;
     }
   };
 
-  const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('pt-BR', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric'
-    });
-  };
-
   return (
-    <div className="min-h-screen bg-white pt-20">
+    <div className="pt-20">
       {/* Hero Section */}
-      <section className="bg-gradient-to-r from-primary-600 to-primary-800 py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-6">
-              Blog NexusBioTox
+      <section className="bg-nexus-gradient text-white py-20">
+        <Container>
+          <div className="text-center max-w-4xl mx-auto">
+            <h1 className="text-4xl md:text-5xl font-bold mb-6">
+              Blog <span className="text-nexus-200">NexusBioTox</span>
             </h1>
-            <p className="text-xl text-primary-100 max-w-3xl mx-auto">
-              Fique por dentro das últimas novidades em toxicologia, biotecnologia e pesquisa científica. 
-              Conteúdo especializado para profissionais e pesquisadores.
+            <p className="text-xl text-nexus-100 leading-relaxed mb-8">
+              Insights, pesquisas e novidades do mundo da biotoxicologia e 
+              modelos alternativos de teste. Acompanhe nossos especialistas.
             </p>
-          </div>
-        </div>
-      </section>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        {/* Search and Filters */}
-        <div className="mb-12">
-          <div className="flex flex-col lg:flex-row gap-6 items-center justify-between">
-            {/* Search */}
-            <div className="relative w-full lg:w-96">
-              <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                <Search className="h-5 w-5 text-secondary-400" />
-              </div>
-              <input
-                type="text"
-                className="block w-full pl-10 pr-3 py-3 border border-secondary-300 rounded-lg leading-5 bg-white placeholder-secondary-500 focus:outline-none focus:placeholder-secondary-400 focus:ring-1 focus:ring-primary-500 focus:border-primary-500"
-                placeholder="Pesquisar artigos..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
+            <div className="max-w-md mx-auto relative">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-nexus-400 w-5 h-5" />
+              <input 
+                type="text" 
+                placeholder={t('blog.searchPlaceholder')}
+                className="w-full pl-10 pr-4 py-3 rounded-lg text-nexus-900 focus:outline-none focus:ring-2 focus:ring-nexus-300"
               />
             </div>
-
-            {/* Category Filter */}
-            <div className="flex flex-wrap gap-2">
-              {categories.map((category) => (
-                <button
-                  key={category.id}
-                  onClick={() => setSelectedCategory(category.id)}
-                  className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
-                    selectedCategory === category.id
-                      ? 'bg-primary-600 text-white shadow-md'
-                      : 'bg-secondary-100 text-secondary-700 hover:bg-secondary-200'
-                  }`}
-                >
-                  {category.name}
-                </button>
-              ))}
-            </div>
           </div>
-        </div>
+        </Container>
+      </section>
 
-        {/* Blog Posts Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredPosts.map((post) => (
-            <article key={post.id} className="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 overflow-hidden group">
-              {/* Post Image */}
-              <div className="relative overflow-hidden">
-                <img
-                  src={post.image}
-                  alt={post.title}
-                  className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-                <div className="absolute top-4 left-4">
-                  <span className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-medium text-white ${
-                    post.category === 'zebrafish' ? 'bg-blue-500' :
-                    post.category === 'toxicologia' ? 'bg-red-500' :
-                    post.category === 'pesquisa' ? 'bg-green-500' :
-                    post.category === 'biotecnologia' ? 'bg-purple-500' :
-                    'bg-gray-500'
-                  }`}>
-                    {getCategoryIcon(post.category)}
-                    <span className="ml-1">{categories.find(c => c.id === post.category)?.name}</span>
-                  </span>
+      {/* Featured Post */}
+      {featuredPost && (
+        <section className="py-20 bg-white">
+          <Container>
+            <div className="text-center mb-12">
+              <h2 className="text-3xl font-bold text-nexus-900 mb-4">{t('blog.featured')}</h2>
+              <p className="text-nexus-600">{t('blog.subtitle')}</p>
+            </div>
+
+            <div className="bg-gradient-to-r from-nexus-50 to-biotox-50 rounded-lg overflow-hidden">
+              <div className="grid lg:grid-cols-2 gap-8">
+                <div className="p-8 lg:p-12">
+                  <div className="flex items-center space-x-4 mb-4">
+                    <span className="bg-nexus-600 text-white px-3 py-1 rounded-full text-sm font-medium">
+                      {t('blog.featured')}
+                    </span>
+                    <span className="text-nexus-600 text-sm font-medium capitalize">
+                      {featuredPost.category}
+                    </span>
+                  </div>
+                  <h3 className="text-3xl font-bold text-nexus-900 mb-4">
+                    {featuredPost.title}
+                  </h3>
+                  <p className="text-nexus-600 mb-6 leading-relaxed">
+                    {featuredPost.excerpt}
+                  </p>
+                  <div className="flex items-center justify-between mb-6">
+                    <div className="flex items-center space-x-4 text-sm text-nexus-500">
+                      <div className="flex items-center">
+                        <User className="w-4 h-4 mr-1" />
+                        {featuredPost.author}
+                      </div>
+                      <div className="flex items-center">
+                        <Calendar className="w-4 h-4 mr-1" />
+                        {new Date(featuredPost.date).toLocaleDateString('pt-BR')}
+                      </div>
+                      <div className="flex items-center">
+                        <Clock className="w-4 h-4 mr-1" />
+                        {featuredPost.readTime} min
+                      </div>
+                    </div>
+                  </div>
+                  <Button variant="primary">
+                    {t('blog.readMore')}
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </div>
+                <div className="lg:p-8">
+                  <div className="bg-gradient-to-br from-nexus-200 to-biotox-300 rounded-lg h-64 lg:h-full flex items-center justify-center">
+                    <Fish className="w-24 h-24 text-nexus-600" />
+                  </div>
                 </div>
               </div>
+            </div>
+          </Container>
+        </section>
+      )}
 
-              {/* Post Content */}
-              <div className="p-6">
-                <div className="flex items-center text-sm text-secondary-500 mb-3">
-                  <div className="flex items-center mr-4">
-                    <Calendar className="h-4 w-4 mr-1" />
-                    {formatDate(post.date)}
-                  </div>
-                  <div className="flex items-center mr-4">
-                    <User className="h-4 w-4 mr-1" />
-                    {post.author}
-                  </div>
-                  <span className="text-primary-600 font-medium">{post.readTime}</span>
-                </div>
-
-                <h3 className="text-xl font-bold text-secondary-900 mb-3 group-hover:text-primary-600 transition-colors duration-200">
-                  {post.title}
-                </h3>
-
-                <p className="text-secondary-600 mb-4 line-clamp-3">
-                  {post.excerpt}
-                </p>
-
-                {/* Tags */}
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {post.tags.map((tag, index) => (
-                    <span key={index} className="inline-block px-2 py-1 bg-secondary-100 text-secondary-600 text-xs rounded-md">
-                      #{tag}
-                    </span>
+      {/* Categories and Posts */}
+      <section className="py-20 bg-nexus-50">
+        <Container>
+          <div className="flex flex-col lg:flex-row gap-8">
+            {/* Sidebar */}
+            <div className="lg:w-1/4">
+              <div className="bg-white p-6 rounded-lg shadow-sm">
+                <h3 className="text-lg font-bold text-nexus-900 mb-4">{t('blog.categories.all')}</h3>
+                <div className="space-y-2">
+                  {categories.map((category) => (
+                    <button
+                      key={category.id}
+                      onClick={() => setSelectedCategory(category.id)}
+                      className={`w-full text-left px-4 py-2 rounded-lg transition-colors ${
+                        selectedCategory === category.id
+                          ? 'bg-nexus-100 text-nexus-600 font-medium'
+                          : 'text-nexus-600 hover:bg-nexus-100'
+                      }`}
+                    >
+                      <div className="flex justify-between items-center">
+                        <span>{category.name}</span>
+                        <span className="text-sm bg-nexus-200 px-2 py-1 rounded-full">
+                          {category.count}
+                        </span>
+                      </div>
+                    </button>
                   ))}
                 </div>
 
-                {/* Read More Link */}
-                <Link
-                  to={`/blog/${post.id}`}
-                  className="inline-flex items-center text-primary-600 hover:text-primary-700 font-medium transition-colors duration-200"
-                >
-                  Ler mais
-                  <ArrowRight className="h-4 w-4 ml-1 group-hover:translate-x-1 transition-transform duration-200" />
-                </Link>
+                <div className="mt-8">
+                  <h3 className="text-lg font-bold text-nexus-900 mb-4">{t('blog.tags.popular')}</h3>
+                  <div className="flex flex-wrap gap-2">
+                    {[t('blog.tags.zebrafish'), t('blog.tags.toxicology'), t('blog.tags.3rs'), t('blog.tags.glp'), t('blog.tags.neurotoxic'), t('blog.tags.ethical')].map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-3 py-1 bg-nexus-200 text-nexus-700 text-sm rounded-full hover:bg-nexus-100 hover:text-nexus-600 cursor-pointer transition-colors"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               </div>
-            </article>
-          ))}
-        </div>
-
-        {/* No Results */}
-        {filteredPosts.length === 0 && (
-          <div className="text-center py-12">
-            <div className="mx-auto h-24 w-24 text-secondary-400 mb-4">
-              <Search className="h-full w-full" />
             </div>
-            <h3 className="text-lg font-medium text-secondary-900 mb-2">Nenhum artigo encontrado</h3>
-            <p className="text-secondary-600">Tente ajustar os filtros ou termos de pesquisa.</p>
-          </div>
-        )}
 
-        {/* Newsletter Subscription */}
-        <section className="mt-16 bg-gradient-to-r from-primary-50 to-primary-100 rounded-2xl p-8 text-center">
-          <h2 className="text-2xl font-bold text-secondary-900 mb-4">
-            Mantenha-se Atualizado
-          </h2>
-          <p className="text-secondary-600 mb-6 max-w-2xl mx-auto">
-            Receba as últimas novidades sobre toxicologia e biotecnologia diretamente em seu e-mail. 
-            Conteúdo exclusivo para profissionais da área.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
-            <input
-              type="email"
-              placeholder="Seu e-mail profissional"
-              className="flex-1 px-4 py-3 border border-secondary-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
-            />
-            <button className="bg-primary-600 hover:bg-primary-700 text-white px-6 py-3 rounded-lg font-medium transition-colors duration-200">
-              Inscrever-se
-            </button>
+            {/* Posts Grid */}
+            <div className="lg:w-3/4">
+              <div className="flex justify-between items-center mb-8">
+                <h2 className="text-2xl font-bold text-nexus-900">
+                  {t('blog.recentArticles')}
+                  {selectedCategory !== 'all' && (
+                    <span className="text-nexus-600 ml-2 capitalize">
+                      - {categories.find(c => c.id === selectedCategory)?.name}
+                    </span>
+                  )}
+                </h2>
+                <Button variant="outline" size="sm">
+                  <Filter className="w-4 h-4 mr-2" />
+                  {t('blog.filters')}
+                </Button>
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-8">
+                {filteredPosts.slice(1).map((post) => {
+                  const CategoryIcon = getCategoryIcon(post.category);
+                  return (
+                    <article
+                      key={post.id}
+                      className="bg-white rounded-lg shadow-sm overflow-hidden hover:shadow-lg transition-shadow group"
+                    >
+                      <div className="bg-gradient-to-br from-nexus-100 to-biotox-200 h-48 flex items-center justify-center">
+                        <CategoryIcon className="w-16 h-16 text-nexus-600" />
+                      </div>
+                      <div className="p-6">
+                        <div className="flex items-center justify-between mb-3">
+                          <span className="text-nexus-600 text-sm font-medium capitalize">
+                            {post.category}
+                          </span>
+                          <div className="flex items-center text-xs text-nexus-500">
+                            <Clock className="w-3 h-3 mr-1" />
+                            {post.readTime} min
+                          </div>
+                        </div>
+                        <h3 className="text-xl font-bold text-nexus-900 mb-3 group-hover:text-nexus-600 transition-colors">
+                          {post.title}
+                        </h3>
+                        <p className="text-nexus-600 mb-4 line-clamp-3">
+                          {post.excerpt}
+                        </p>
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center text-sm text-nexus-500">
+                            <User className="w-4 h-4 mr-1" />
+                            {post.author}
+                          </div>
+                          <div className="text-sm text-nexus-500">
+                            {new Date(post.date).toLocaleDateString('pt-BR')}
+                          </div>
+                        </div>
+                        <Button variant="outline" size="sm" className="mt-4 w-full">
+                          {t('blog.readMore')}
+                          <ArrowRight className="w-4 h-4 ml-2" />
+                        </Button>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+
+              {/* Load More */}
+              <div className="text-center mt-12">
+                <Button variant="outline" size="lg">
+                  {t('blog.loadMore')}
+                </Button>
+              </div>
+            </div>
           </div>
-        </section>
-      </div>
+        </Container>
+      </section>
+
+      {/* Newsletter */}
+      <section className="py-16 bg-nexus-gradient text-white">
+        <Container>
+          <div className="text-center max-w-2xl mx-auto">
+            <h2 className="text-2xl font-bold mb-4">
+              {t('blog.newsletter.title')}
+            </h2>
+            <p className="text-nexus-100 mb-8">
+              {t('blog.newsletter.subtitle')}
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+              <input
+                type="email"
+                placeholder={t('blog.newsletter.placeholder')}
+                className="flex-1 px-4 py-3 rounded-lg text-nexus-900 focus:outline-none focus:ring-2 focus:ring-nexus-300"
+              />
+              <Button variant="outline">
+                {t('blog.newsletter.subscribe')}
+              </Button>
+            </div>
+            <p className="text-nexus-200 text-sm mt-4">
+              {t('blog.newsletter.disclaimer')}
+            </p>
+          </div>
+        </Container>
+      </section>
     </div>
   );
 };

@@ -1,241 +1,285 @@
-import React from 'react';
-import { Beaker, Brain, Leaf, Zap, Target, Globe, ArrowRight, CheckCircle } from 'lucide-react';
+import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { 
+  FlaskConical, Beaker, Heart, Leaf, 
+  Clock, Award, Shield, CheckCircle, ArrowRight, Phone, Mail
+} from 'lucide-react';
+import { Container, Button, TestCard } from '../components/ui';
+import { AlternativeModelsSection } from '../components/sections';
+import { TEST_TYPES } from '../data/constants';
 
 const Services: React.FC = () => {
-  const services = [
-    {
-      icon: Beaker,
-      title: 'Z-TOX',
-      subtitle: 'Toxicidade Geral',
-      description: 'Avaliação completa da toxicidade de substâncias químicas e produtos farmacêuticos utilizando modelos alternativos avançados.',
-      features: [
-        'Avaliação de mortalidade e malformações',
-        'Análise de comportamento',
-        'Estudos dose-resposta',
-        'Relatório técnico completo'
-      ],
-      duration: '5-7 dias',
-      applications: ['Fármacos', 'Cosméticos', 'Agrotóxicos', 'Químicos industriais']
-    },
-    {
-      icon: Brain,
-      title: 'Z-NeuroTox',
-      subtitle: 'Neurotoxicidade',
-      description: 'Análise especializada de efeitos neurotóxicos utilizando biomarcadores específicos e análises comportamentais.',
-      features: [
-        'Análise de neurotransmissores',
-        'Testes de comportamento locomotor',
-        'Avaliação de desenvolvimento neural',
-        'Biomarcadores de neurotoxicidade'
-      ],
-      duration: '7-10 dias',
-      applications: ['Pesticidas', 'Produtos farmacêuticos', 'Aditivos alimentares', 'Nanomateriais']
-    },
-    {
-      icon: Leaf,
-      title: 'Z-EcoTox',
-      subtitle: 'Ecotoxicidade',
-      description: 'Estudos de impacto ambiental e avaliação de riscos ecológicos para organismos aquáticos.',
-      features: [
-        'Testes de toxicidade aquática',
-        'Avaliação de bioacumulação',
-        'Estudos de persistência',
-        'Análise de risco ambiental'
-      ],
-      duration: '10-14 dias',
-      applications: ['Efluentes industriais', 'Produtos químicos', 'Pesticidas', 'Nanomateriais']
-    },
-    {
-      icon: Zap,
-      title: 'Z-OxiStress',
-      subtitle: 'Estresse Oxidativo',
-      description: 'Análise de biomarcadores de estresse oxidativo e avaliação de danos celulares causados por radicais livres.',
-      features: [
-        'Medição de ROS (espécies reativas)',
-        'Atividade de enzimas antioxidantes',
-        'Peroxidação lipídica',
-        'Danos ao DNA'
-      ],
-      duration: '5-8 dias',
-      applications: ['Antioxidantes', 'Suplementos', 'Alimentos funcionais', 'Cosméticos']
-    },
-    {
-      icon: Target,
-      title: 'Z-BioMol',
-      subtitle: 'Biomarcadores',
-      description: 'Identificação e quantificação de biomarcadores específicos para avaliação de toxicidade direcionada.',
-      features: [
-        'Análise de expressão gênica',
-        'Quantificação proteica',
-        'Biomarcadores inflamatórios',
-        'Análise metabolômica'
-      ],
-      duration: '7-12 dias',
-      applications: ['Desenvolvimento de fármacos', 'Medicina personalizada', 'Pesquisa biomédica']
-    },
-    {
-      icon: Globe,
-      title: 'Z-TOX 2.0',
-      subtitle: 'Toxicidade Avançada',
-      description: 'Versão aprimorada dos testes de toxicidade com metodologias avançadas e maior precisão nos resultados.',
-      features: [
-        'Protocolos otimizados',
-        'Análises mais sensíveis',
-        'Detecção precoce de efeitos',
-        'Metodologias inovadoras'
-      ],
-      duration: '3-5 dias',
-      applications: ['Desenvolvimento farmacêutico', 'Screening avançado', 'Pesquisa de ponta', 'Validação de compostos']
-    }
+  const { t } = useTranslation();
+  const [selectedService, setSelectedService] = useState<number | null>(null);
+
+  const serviceDetails = t('services.page.serviceDetails', { returnObjects: true }) as Array<{
+    name: string;
+    fullName: string;
+    description: string;
+    duration: string;
+    parameters: string[];
+    applications: string[];
+    price: string;
+    deliveryTime: string;
+  }>;
+
+  const processData = t('services.process', { returnObjects: true }) as {
+    consultation: { title: string; description: string };
+    proposal: { title: string; description: string };
+    execution: { title: string; description: string };
+    analysis: { title: string; description: string };
+    report: { title: string; description: string };
+  };
+
+  const process = [
+    { step: 1, title: processData.consultation.title, description: processData.consultation.description },
+    { step: 2, title: processData.proposal.title, description: processData.proposal.description },
+    { step: 3, title: processData.execution.title, description: processData.execution.description },
+    { step: 4, title: processData.analysis.title, description: processData.analysis.description },
+    { step: 5, title: processData.report.title, description: processData.report.description }
+  ];
+
+  const benefits = t('services.page.benefits.list', { returnObjects: true }) as Array<{
+    title: string;
+    description: string;
+  }>;
+
+  const benefitsWithIcons = [
+    { ...benefits[0], icon: Clock },
+    { ...benefits[1], icon: Award },
+    { ...benefits[2], icon: Shield },
+    { ...benefits[3], icon: CheckCircle }
+  ];
+
+  const sectors = t('services.page.sectors.list', { returnObjects: true }) as Array<{
+    title: string;
+    description: string;
+  }>;
+
+  const sectorsWithIcons = [
+    { ...sectors[0], icon: FlaskConical },
+    { ...sectors[1], icon: Heart },
+    { ...sectors[2], icon: Leaf },
+    { ...sectors[3], icon: Beaker }
   ];
 
   return (
     <div className="pt-20">
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-secondary-50 via-white to-primary-50 py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl md:text-5xl font-bold text-secondary-900 mb-6">
-            Nossos Serviços
-          </h1>
-          <p className="text-xl text-secondary-600 max-w-3xl mx-auto mb-8">
-            Portfólio completo de ensaios toxicológicos que avaliam a biossegurança 
-            no desenvolvimento de novos fármacos, cosméticos, alimentos, agrotóxicos 
-            e outras substâncias químicas.
-          </p>
-          <div className="inline-flex items-center px-6 py-3 bg-primary-100 text-primary-700 rounded-full font-medium">
-            <Beaker className="h-5 w-5 mr-2" />
-            Modelos alternativos - Reduzir, Refinar, Substituir
+      <section className="bg-nexus-gradient text-white py-20">
+        <Container>
+          <div className="text-center max-w-4xl mx-auto">
+            <h1 className="text-4xl md:text-5xl font-bold mb-6">
+              {t('services.page.hero.title')} <span className="text-nexus-200">{t('services.page.hero.titleHighlight')}</span>
+            </h1>
+            <p className="text-xl text-nexus-100 leading-relaxed mb-8">
+              {t('services.page.hero.description')}
+            </p>
+            <Button variant="outline" size="lg">
+              {t('services.page.hero.quoteButton')}
+            </Button>
           </div>
-        </div>
+        </Container>
       </section>
 
-      {/* Services Grid */}
+      {/* Nossos Testes */}
       <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            {services.map((service, index) => (
-              <div key={index} className="bg-white rounded-2xl shadow-lg border border-secondary-100 overflow-hidden hover:shadow-xl transition-all duration-300 group">
-                {/* Header */}
-                <div className="bg-gradient-to-br from-primary-500 to-primary-700 p-8 text-white">
-                  <div className="flex items-center mb-4">
-                    <div className="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mr-4">
-                      <service.icon className="h-8 w-8 text-white" />
-                    </div>
-                    <div>
-                      <h3 className="text-2xl font-bold">{service.title}</h3>
-                      <p className="text-primary-100">{service.subtitle}</p>
-                    </div>
-                  </div>
-                  <p className="text-primary-50 leading-relaxed">
-                    {service.description}
-                  </p>
-                </div>
-
-                {/* Content */}
-                <div className="p-8">
-                  <div className="mb-6">
-                    <h4 className="text-lg font-semibold text-secondary-900 mb-4">
-                      Características do ensaio:
-                    </h4>
-                    <ul className="space-y-3">
-                      {service.features.map((feature, featureIndex) => (
-                        <li key={featureIndex} className="flex items-start">
-                          <CheckCircle className="h-5 w-5 text-primary-600 mr-3 mt-0.5 flex-shrink-0" />
-                          <span className="text-secondary-600">{feature}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                    <div>
-                      <h5 className="font-semibold text-secondary-900 mb-2">Duração:</h5>
-                      <p className="text-primary-600 font-medium">{service.duration}</p>
-                    </div>
-                    <div>
-                      <h5 className="font-semibold text-secondary-900 mb-2">Aplicações:</h5>
-                      <div className="flex flex-wrap gap-2">
-                        {service.applications.slice(0, 2).map((app, appIndex) => (
-                          <span key={appIndex} className="px-3 py-1 bg-secondary-100 text-secondary-700 rounded-full text-sm">
-                            {app}
-                          </span>
-                        ))}
-                        {service.applications.length > 2 && (
-                          <span className="px-3 py-1 bg-secondary-100 text-secondary-700 rounded-full text-sm">
-                            +{service.applications.length - 2} mais
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-
-                  <button className="w-full bg-primary-600 hover:bg-primary-700 text-white py-3 px-6 rounded-lg font-medium transition-all duration-200 flex items-center justify-center group-hover:translate-y-[-2px]">
-                    Solicitar Orçamento
-                    <ArrowRight className="ml-2 h-5 w-5" />
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Process Section */}
-      <section className="py-20 bg-secondary-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <Container>
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-secondary-900 mb-4">
-              Nosso Processo
-            </h2>
-            <p className="text-xl text-secondary-600 max-w-3xl mx-auto">
-              Seguimos rigorosamente o princípio de Boas Práticas de Laboratório (BPL) 
-              para assegurar resultados rastreáveis com qualidade e confiabilidade.
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">{t('services.page.portfolioSection.title')}</h2>
+            <p className="text-gray-600 max-w-2xl mx-auto">
+              {t('services.page.portfolioSection.description')}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            {[
-              { step: '01', title: 'Consulta Inicial', desc: 'Análise das necessidades e definição do protocolo adequado.' },
-              { step: '02', title: 'Execução', desc: 'Realização dos ensaios seguindo protocolos validados e BPL.' },
-              { step: '03', title: 'Análise', desc: 'Processamento dos dados e análise estatística especializada.' },
-              { step: '04', title: 'Relatório', desc: 'Entrega de relatório técnico completo e interpretação dos resultados.' }
-            ].map((process, index) => (
-              <div key={index} className="text-center">
-                <div className="w-20 h-20 bg-primary-600 text-white rounded-2xl flex items-center justify-center mx-auto mb-6 text-xl font-bold">
-                  {process.step}
-                </div>
-                <h3 className="text-xl font-semibold text-secondary-900 mb-3">
-                  {process.title}
-                </h3>
-                <p className="text-secondary-600">
-                  {process.desc}
-                </p>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+            {TEST_TYPES.map((test, index) => (
+              <div
+                key={index}
+                className="cursor-pointer"
+                onClick={() => setSelectedService(selectedService === index ? null : index)}
+              >
+                <TestCard test={test} onLearnMore={() => setSelectedService(selectedService === index ? null : index)} />
               </div>
             ))}
           </div>
-        </div>
+
+          {/* Detalhes do Serviço Selecionado */}
+          {selectedService !== null && (
+            <div className="bg-gradient-to-r from-nexus-50 to-biotox-50 p-8 rounded-lg">
+              <div className="grid lg:grid-cols-2 gap-8">
+                <div>
+                  <h3 className="text-2xl font-bold text-gray-900 mb-2">
+                    {serviceDetails[selectedService].fullName}
+                  </h3>
+                  <p className="text-gray-600 mb-6">{serviceDetails[selectedService].description}</p>
+                  
+                  <div className="space-y-4">
+                    <div>
+                      <h4 className="font-semibold text-gray-900 mb-2">{t('services.page.serviceInfo.parametersTitle')}</h4>
+                      <ul className="space-y-1">
+                        {serviceDetails[selectedService].parameters.map((param, i) => (
+                          <li key={i} className="flex items-center text-sm text-gray-600">
+                            <CheckCircle className="w-4 h-4 text-green-500 mr-2" />
+                            {param}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    
+                    <div>
+                      <h4 className="font-semibold text-gray-900 mb-2">{t('services.page.serviceInfo.applicationsTitle')}</h4>
+                      <ul className="space-y-1">
+                        {serviceDetails[selectedService].applications.map((app, i) => (
+                          <li key={i} className="flex items-center text-sm text-gray-600">
+                            <ArrowRight className="w-4 h-4 text-nexus-500 mr-2" />
+                            {app}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="bg-white p-6 rounded-lg">
+                  <h4 className="font-bold text-gray-900 mb-4">{t('services.page.serviceInfo.title')}</h4>
+                  <div className="space-y-3">
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">{t('services.page.serviceInfo.duration')}</span>
+                      <span className="font-medium">{serviceDetails[selectedService].duration}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">{t('services.page.serviceInfo.deliveryTime')}</span>
+                      <span className="font-medium">{serviceDetails[selectedService].deliveryTime}</span>
+                    </div>
+                    <div className="flex justify-between">
+                      <span className="text-gray-600">{t('services.page.serviceInfo.price')}</span>
+                      <span className="font-medium text-nexus-600">{serviceDetails[selectedService].price}</span>
+                    </div>
+                  </div>
+                  <Button variant="primary" className="w-full mt-6">
+                    {t('services.page.serviceInfo.requestButton')}
+                  </Button>
+                </div>
+              </div>
+            </div>
+          )}
+        </Container>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-br from-primary-600 to-primary-800">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-            Pronto para testar seus produtos?
-          </h2>
-          <p className="text-xl text-primary-100 mb-8 max-w-3xl mx-auto">
-            Nossa equipe de pesquisadores está pronta para proporcionar um acompanhamento 
-            dedicado e personalizado para o seu projeto.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button className="bg-white text-primary-600 hover:bg-primary-50 px-8 py-4 rounded-lg font-medium transition-all duration-200 inline-flex items-center justify-center shadow-lg hover:shadow-xl">
-              Solicitar Orçamento Personalizado
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </button>
-            <button className="border-2 border-white text-white hover:bg-white hover:text-primary-600 px-8 py-4 rounded-lg font-medium transition-all duration-200 inline-flex items-center justify-center">
-              Falar com Especialista
-            </button>
+      {/* Benefícios */}
+      <section className="py-20 bg-gray-50">
+        <Container>
+          <div className="text-center mb-16">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">{t('services.page.benefits.title')}</h2>
+            <p className="text-gray-600 max-w-2xl mx-auto">
+              {t('services.page.benefits.description')}
+            </p>
           </div>
-        </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {benefitsWithIcons.map((benefit, index) => (
+              <div key={index} className="text-center group">
+                <div className="w-16 h-16 bg-nexus-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-nexus-200 transition-colors">
+                  <benefit.icon className="w-8 h-8 text-nexus-600" />
+                </div>
+                <h3 className="text-lg font-bold text-gray-900 mb-2">{benefit.title}</h3>
+                <p className="text-gray-600">{benefit.description}</p>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* Processo */}
+      <section className="py-20 bg-white">
+        <Container>
+          <div className="text-center mb-16">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">{t('services.page.processSection.title')}</h2>
+            <p className="text-gray-600 max-w-2xl mx-auto">
+              {t('services.page.processSection.description')}
+            </p>
+          </div>
+
+          <div className="relative">
+            <div className="grid md:grid-cols-5 gap-6">
+              {process.map((step, index) => (
+                <div key={index} className="text-center relative">
+                  <div className="bg-nexus-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 relative z-10">
+                    <span className="text-xl font-bold text-nexus-600">{step.step}</span>
+                  </div>
+                  <h4 className="font-bold text-gray-900 mb-2">{step.title}</h4>
+                  <p className="text-sm text-gray-600">{step.description}</p>
+                  
+                  {index < process.length - 1 && (
+                    <div className="hidden md:block absolute top-8 left-1/2 w-full h-0.5 bg-nexus-200 transform translate-x-8"></div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </Container>
+      </section>
+
+      {/* Setores Atendidos */}
+      <section className="py-20 bg-nexus-gradient text-white">
+        <Container>
+          <div className="text-center mb-16">
+            <h2 className="text-3xl font-bold mb-4">{t('services.page.sectors.title')}</h2>
+            <p className="text-nexus-100 max-w-2xl mx-auto">
+              {t('services.page.sectors.description')}
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {sectorsWithIcons.map((sector, index) => (
+              <div key={index} className="text-center">
+                <sector.icon className="w-12 h-12 text-nexus-200 mx-auto mb-4" />
+                <h3 className="text-lg font-bold mb-2">{sector.title}</h3>
+                <p className="text-nexus-100 text-sm">{sector.description}</p>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* Alternative Models Section */}
+      <AlternativeModelsSection />
+
+      {/* Call to Action */}
+      <section className="py-16 bg-gray-50">
+        <Container>
+          <div className="bg-white p-8 rounded-lg shadow-lg">
+            <div className="grid lg:grid-cols-2 gap-8 items-center">
+              <div>
+                <h2 className="text-2xl font-bold text-gray-900 mb-4">
+                  {t('services.page.ctaSection.title')}
+                </h2>
+                <p className="text-gray-600 mb-6">
+                  {t('services.page.ctaSection.description')}
+                </p>
+                <div className="space-y-2">
+                  <div className="flex items-center text-gray-600">
+                    <Phone className="w-4 h-4 mr-2" />
+                    <span>{t('services.page.ctaSection.phone')}</span>
+                  </div>
+                  <div className="flex items-center text-gray-600">
+                    <Mail className="w-4 h-4 mr-2" />
+                    <span>{t('services.page.ctaSection.email')}</span>
+                  </div>
+                </div>
+              </div>
+              <div className="text-center lg:text-right">
+                <Button variant="primary" size="lg" className="mb-4">
+                  {t('services.page.ctaSection.primaryButton')}
+                </Button>
+                <Button variant="outline" size="lg">
+                  {t('services.page.ctaSection.secondaryButton')}
+                </Button>
+              </div>
+            </div>
+          </div>
+        </Container>
       </section>
     </div>
   );

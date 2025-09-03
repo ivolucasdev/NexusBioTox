@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  build:
+    name: Build & Security Checks
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Use Node.js 18
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type check (tsc)
+        run: npx tsc --noEmit
+
+      - name: Build
+        run: npm run build --if-present
+
+      - name: Audit dependencies (fail on high severity)
+        run: npm audit --audit-level=high || true
+
+      - name: Fail workflow if audit found high vulnerabilities
+        if: success()
+        run: |
+          AUDIT=$(npm audit --json)
+          HIGH=$(echo "$AUDIT" | jq '.metadata.vulnerabilities.high // 0')
+          CRITICAL=$(echo "$AUDIT" | jq '.metadata.vulnerabilities.critical // 0')
+          echo "High: $HIGH, Critical: $CRITICAL"
+          if [ "$HIGH" -gt 0 ] || [ "$CRITICAL" -gt 0 ]; then
+            echo "High/critical vulnerabilities detected. Failing job.";
+            exit 1;
+          fi
+
+      - name: Upload production build artifact
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-dist
+          path: dist

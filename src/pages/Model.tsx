@@ -1,208 +1,307 @@
 import React from 'react';
-import { ArrowRight, CheckCircle, Heart, Brain, Zap, Shield } from 'lucide-react';
+import { Fish, Dna, Shield, Clock, Zap, FlaskConical, Microscope, Award } from 'lucide-react';
+import { Container, Button } from '../components/ui';
+import { ZebrafishEducationSection, AlternativeModelsSection } from '../components/sections';
+import { useTranslation } from 'react-i18next';
 
-const Model: React.FC = () => {
+export const Model: React.FC = () => {
+  const { t } = useTranslation();
   const advantages = [
     {
-      icon: Heart,
-      title: 'Modelo Ético',
-      description: 'Redução significativa no uso de mamíferos em pesquisa, seguindo os princípios dos 3Rs.'
-    },
-    {
-      icon: Brain,
-      title: 'Sistema Nervoso Complexo',
-      description: 'Possui sistema nervoso desenvolvido, permitindo estudos comportamentais e neurotoxicológicos.'
-    },
-    {
-      icon: Zap,
-      title: 'Desenvolvimento Rápido',
-      description: 'Ciclo de vida acelerado permite observar efeitos em diferentes estágios de desenvolvimento.'
+      icon: Clock,
+      title: t('model.advantages.speed.title'),
+      description: t('model.advantages.speed.description')
     },
     {
       icon: Shield,
-      title: 'Validação Científica',
-      description: 'Modelo amplamente aceito pela comunidade científica internacional e órgãos reguladores.'
+      title: t('model.advantages.ethics.title'),
+      description: t('model.advantages.ethics.description')
+    },
+    {
+      icon: Zap,
+      title: t('model.advantages.cost.title'),
+      description: t('model.advantages.cost.description')
+    },
+    {
+      icon: Dna,
+      title: t('model.advantages.biological.title'),
+      description: t('model.advantages.biological.description')
     }
   ];
 
-  const characteristics = [
-    'Transparência dos embriões permite visualização direta dos órgãos',
-    'Alto grau de homologia genética com humanos (70%)',
-    'Desenvolvimento externo facilitando observação',
-    'Sensibilidade a diversas classes de compostos químicos',
-    'Resultados obtidos em 96-120 horas',
-    'Custos reduzidos comparado a modelos mamíferos'
+  const applications = [
+    {
+      title: t('model.applications.acute.title'),
+      description: t('model.applications.acute.description'),
+      duration: t('model.applications.acute.duration'),
+      icon: FlaskConical
+    },
+    {
+      title: t('model.applications.neuro.title'),
+      description: t('model.applications.neuro.description'),
+      duration: t('model.applications.neuro.duration'),
+      icon: Microscope
+    },
+    {
+      title: t('model.applications.cardio.title'),
+      description: t('model.applications.cardio.description'),
+      duration: t('model.applications.cardio.duration'),
+      icon: Award
+    },
+    {
+      title: t('model.applications.hepato.title'),
+      description: t('model.applications.hepato.description'),
+      duration: t('model.applications.hepato.duration'),
+      icon: Shield
+    },
+    {
+      title: t('model.applications.oxidative.title'),
+      description: t('model.applications.oxidative.description'),
+      duration: t('model.applications.oxidative.duration'),
+      icon: Zap
+    },
+    {
+      title: t('model.applications.eco.title'),
+      description: t('model.applications.eco.description'),
+      duration: t('model.applications.eco.duration'),
+      icon: Fish
+    }
+  ];
+
+  const lifecycle = [
+    { 
+      stage: t('model.lifecycle.phases.fertilization.stage'), 
+      title: t('model.lifecycle.phases.fertilization.title'), 
+      description: t('model.lifecycle.phases.fertilization.description') 
+    },
+    { 
+      stage: t('model.lifecycle.phases.gastrulation.stage'), 
+      title: t('model.lifecycle.phases.gastrulation.title'), 
+      description: t('model.lifecycle.phases.gastrulation.description') 
+    },
+    { 
+      stage: t('model.lifecycle.phases.organogenesis.stage'), 
+      title: t('model.lifecycle.phases.organogenesis.title'), 
+      description: t('model.lifecycle.phases.organogenesis.description') 
+    },
+    { 
+      stage: t('model.lifecycle.phases.differentiation.stage'), 
+      title: t('model.lifecycle.phases.differentiation.title'), 
+      description: t('model.lifecycle.phases.differentiation.description') 
+    },
+    { 
+      stage: t('model.lifecycle.phases.hatching.stage'), 
+      title: t('model.lifecycle.phases.hatching.title'), 
+      description: t('model.lifecycle.phases.hatching.description') 
+    }
   ];
 
   return (
     <div className="pt-20">
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-primary-900 via-primary-800 to-primary-700 py-20 overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <img 
-            src="/api/placeholder/1920/1080" 
-            alt="Zebrafish embriões"
-            className="w-full h-full object-cover opacity-20"
-          />
-          <div className="absolute inset-0 bg-primary-800/60"></div>
-        </div>
-        
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
-            O Modelo <span className="italic">Zebrafish</span>
-          </h1>
-          <p className="text-xl md:text-2xl text-primary-100 max-w-4xl mx-auto leading-relaxed">
-            Descubra por que o <strong>Danio rerio</strong> (Zebrafish) é considerado o modelo alternativo 
-            mais promissor para estudos toxicológicos e de desenvolvimento.
-          </p>
-        </div>
-      </section>
-
-      {/* About Zebrafish */}
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <section className="bg-nexus-gradient text-white py-20">
+        <Container>
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-3xl md:text-4xl font-bold text-secondary-900 mb-6">
-                Por que Zebrafish?
-              </h2>
-              <p className="text-lg text-secondary-600 mb-6 leading-relaxed">
-                O <em>Danio rerio</em>, popularmente conhecido como <strong>Zebrafish</strong> ou peixe-zebra, 
-                emergiu como um dos modelos experimentais mais importantes na pesquisa biomédica moderna.
+              <h1 className="text-4xl md:text-5xl font-bold mb-6">
+                {t('model.title')}
+              </h1>
+              <p className="text-xl text-nexus-100 leading-relaxed mb-8">
+                {t('model.subtitle')}
               </p>
-              <p className="text-lg text-secondary-600 mb-8 leading-relaxed">
-                Sua utilização permite uma abordagem <strong>eficaz, econômica e ética</strong> para 
-                avaliar a segurança e o impacto de novos produtos, contribuindo significativamente 
-                para o desenvolvimento de estratégias avançadas de biossegurança.
-              </p>
-              
-              <div className="space-y-4">
-                {characteristics.map((characteristic, index) => (
-                  <div key={index} className="flex items-start">
-                    <CheckCircle className="h-6 w-6 text-primary-600 mr-4 mt-1 flex-shrink-0" />
-                    <span className="text-secondary-700">{characteristic}</span>
+              <Button variant="outline" size="lg">
+                {t('model.cta')}
+              </Button>
+            </div>
+            <div className="relative">
+              <div className="grid grid-cols-2 gap-6">
+                {[1, 2, 3, 4].map((i) => (
+                  <div key={i} className="w-32 h-32 bg-nexus-700/30 rounded-full flex items-center justify-center backdrop-blur-sm border border-nexus-500/30">
+                    <Fish className="w-16 h-16 text-nexus-200" />
                   </div>
                 ))}
               </div>
             </div>
-            
-            <div className="relative">
-              <img 
-                src="/api/placeholder/600/500" 
-                alt="Zebrafish em diferentes estágios"
-                className="rounded-2xl shadow-xl w-full h-auto"
-              />
-              <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-primary-100 rounded-2xl opacity-50"></div>
-              <div className="absolute -top-6 -left-6 w-24 h-24 bg-secondary-100 rounded-2xl opacity-50"></div>
+          </div>
+        </Container>
+      </section>
+
+      {/* Seção Educativa sobre Zebrafish */}
+      <ZebrafishEducationSection />
+
+      {/* Vantagens do Modelo */}
+      <section className="py-20 bg-white">
+        <Container>
+          <div className="text-center mb-16">
+            <h2 className="text-3xl font-bold text-nexus-900 mb-4">{t('model.advantages.title')}</h2>
+            <p className="text-nexus-600 max-w-3xl mx-auto">
+              {t('model.advantages.subtitle')}
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+            {advantages.map((advantage, index) => (
+              <div key={index} className="text-center group">
+                <div className="w-20 h-20 bg-nexus-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-nexus-200 transition-colors">
+                  <advantage.icon className="w-10 h-10 text-nexus-600" />
+                </div>
+                <h3 className="text-xl font-bold text-nexus-900 mb-2">{advantage.title}</h3>
+                <p className="text-nexus-600">{advantage.description}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="bg-gradient-to-r from-nexus-50 to-biotox-50 p-8 rounded-lg">
+            <h3 className="text-2xl font-bold text-nexus-900 mb-6 text-center">{t('model.characteristics.title')}</h3>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="bg-white p-4 rounded-lg">
+                <h4 className="font-semibold text-nexus-900 mb-2">{t('model.characteristics.transparency.title')}</h4>
+                <p className="text-sm text-nexus-600">{t('model.characteristics.transparency.description')}</p>
+              </div>
+              <div className="bg-white p-4 rounded-lg">
+                <h4 className="font-semibold text-nexus-900 mb-2">{t('model.characteristics.development.title')}</h4>
+                <p className="text-sm text-nexus-600">{t('model.characteristics.development.description')}</p>
+              </div>
+              <div className="bg-white p-4 rounded-lg">
+                <h4 className="font-semibold text-nexus-900 mb-2">{t('model.characteristics.reproduction.title')}</h4>
+                <p className="text-sm text-nexus-600">{t('model.characteristics.reproduction.description')}</p>
+              </div>
+              <div className="bg-white p-4 rounded-lg">
+                <h4 className="font-semibold text-nexus-900 mb-2">{t('model.characteristics.maintenance.title')}</h4>
+                <p className="text-sm text-nexus-600">{t('model.characteristics.maintenance.description')}</p>
+              </div>
+              <div className="bg-white p-4 rounded-lg">
+                <h4 className="font-semibold text-nexus-900 mb-2">{t('model.characteristics.genome.title')}</h4>
+                <p className="text-sm text-nexus-600">{t('model.characteristics.genome.description')}</p>
+              </div>
+              <div className="bg-white p-4 rounded-lg">
+                <h4 className="font-semibold text-nexus-900 mb-2">{t('model.characteristics.international.title')}</h4>
+                <p className="text-sm text-nexus-600">{t('model.characteristics.international.description')}</p>
+              </div>
             </div>
           </div>
-        </div>
+        </Container>
       </section>
 
-      {/* Advantages Section */}
-      <section className="py-20 bg-secondary-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Alternative Models Section */}
+      <AlternativeModelsSection />
+
+      {/* Ciclo de Desenvolvimento */}
+      <section className="py-20 bg-nexus-50">
+        <Container>
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-secondary-900 mb-4">
-              Vantagens do Modelo
-            </h2>
-            <p className="text-xl text-secondary-600 max-w-3xl mx-auto">
-              O Zebrafish oferece uma combinação única de características que o tornam 
-              ideal para estudos toxicológicos e de desenvolvimento.
+            <h2 className="text-3xl font-bold text-nexus-900 mb-4">{t('model.lifecycle.title')}</h2>
+            <p className="text-nexus-600 max-w-2xl mx-auto">
+              {t('model.lifecycle.subtitle')}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {advantages.map((advantage, index) => (
-              <div key={index} className="bg-white rounded-2xl p-8 shadow-lg hover:shadow-xl transition-all duration-300 group text-center">
-                <div className="w-20 h-20 bg-gradient-to-br from-primary-100 to-primary-200 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
-                  <advantage.icon className="h-10 w-10 text-primary-600" />
-                </div>
-                <h3 className="text-xl font-semibold text-secondary-900 mb-4">
-                  {advantage.title}
-                </h3>
-                <p className="text-secondary-600 leading-relaxed">
-                  {advantage.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Development Stages */}
-      <section className="py-20 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-secondary-900 mb-4">
-              Estágios de Desenvolvimento
-            </h2>
-            <p className="text-xl text-secondary-600 max-w-3xl mx-auto">
-              O desenvolvimento embrionário do Zebrafish é rápido e bem caracterizado, 
-              permitindo estudos detalhados em diferentes janelas temporais.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            {[
-              { stage: '0-2 hpf', title: 'Fertilização', desc: 'Inicio do desenvolvimento embrionário' },
-              { stage: '24 hpf', title: 'Segmentação', desc: 'Formação dos primeiros órgãos' },
-              { stage: '48 hpf', title: 'Organogênese', desc: 'Desenvolvimento dos sistemas' },
-              { stage: '72-96 hpf', title: 'Eclosão', desc: 'Larva livre nadante funcional' }
-            ].map((stage, index) => (
-              <div key={index} className="text-center relative">
-                <div className="w-20 h-20 bg-primary-600 text-white rounded-full flex items-center justify-center mx-auto mb-4 text-lg font-bold">
-                  {stage.stage}
-                </div>
-                <h3 className="text-xl font-semibold text-secondary-900 mb-2">
-                  {stage.title}
-                </h3>
-                <p className="text-secondary-600">
-                  {stage.desc}
-                </p>
-                {index < 3 && (
-                  <ArrowRight className="hidden md:block absolute top-10 -right-4 h-6 w-6 text-primary-400" />
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Applications */}
-      <section className="py-20 bg-primary-600">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center text-white">
-            <h2 className="text-3xl md:text-4xl font-bold mb-6">
-              Aplicações em Toxicologia
-            </h2>
-            <p className="text-xl text-primary-100 mb-12 max-w-3xl mx-auto">
-              O modelo Zebrafish é aplicado em diversos campos da toxicologia, 
-              oferecendo resultados confiáveis e relevantes para a pesquisa humana.
-            </p>
-            
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {[
-                'Toxicidade de fármacos e compostos bioativos',
-                'Avaliação de segurança de cosméticos',
-                'Estudos de neurotoxicidade e comportamento',
-                'Ecotoxicologia e impacto ambiental',
-                'Desenvolvimento de novos biomarcadores',
-                'Screening de compostos terapêuticos'
-              ].map((application, index) => (
-                <div key={index} className="bg-white/10 backdrop-blur-sm rounded-xl p-6">
-                  <p className="text-primary-50 font-medium">{application}</p>
+          <div className="relative">
+            <div className="grid md:grid-cols-5 gap-6">
+              {lifecycle.map((phase, index) => (
+                <div key={index} className="text-center">
+                  <div className="bg-white p-6 rounded-lg shadow-lg mb-4">
+                    <div className="w-16 h-16 bg-nexus-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                      <Fish className="w-8 h-8 text-nexus-600" />
+                    </div>
+                    <div className="text-nexus-600 font-bold text-sm mb-2">{phase.stage}</div>
+                    <h4 className="font-semibold text-nexus-900 mb-2">{phase.title}</h4>
+                    <p className="text-xs text-nexus-600">{phase.description}</p>
+                  </div>
                 </div>
               ))}
             </div>
-            
-            <div className="mt-12">
-              <button className="bg-white text-primary-600 hover:bg-primary-50 px-8 py-4 rounded-lg font-bold transition-all duration-200 shadow-lg hover:shadow-xl">
-                Conheça Nossos Ensaios com Zebrafish
-              </button>
+          </div>
+        </Container>
+      </section>
+
+      {/* Aplicações */}
+      <section className="py-20 bg-white">
+        <Container>
+          <div className="text-center mb-16">
+            <h2 className="text-3xl font-bold text-nexus-900 mb-4">{t('model.applications.title')}</h2>
+            <p className="text-nexus-600 max-w-2xl mx-auto">
+              {t('model.applications.subtitle')}
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {applications.map((app, index) => (
+              <div key={index} className="bg-nexus-50 p-6 rounded-lg hover:shadow-lg transition-shadow">
+                <div className="flex items-center justify-between mb-4">
+                  <app.icon className="w-8 h-8 text-nexus-600" />
+                  <span className="text-sm font-medium text-nexus-600 bg-nexus-100 px-3 py-1 rounded-full">
+                    {app.duration}
+                  </span>
+                </div>
+                <h3 className="text-xl font-bold text-nexus-900 mb-2">{app.title}</h3>
+                <p className="text-nexus-600">{app.description}</p>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+
+      {/* Princípios dos 3Rs */}
+      <section className="py-20 bg-nexus-gradient text-white">
+        <Container>
+          <div className="text-center mb-16">
+            <h2 className="text-3xl font-bold mb-4">{t('model.3rs.title')}</h2>
+            <p className="text-nexus-100 max-w-2xl mx-auto">
+              {t('model.3rs.subtitle')}
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="text-center">
+              <div className="w-20 h-20 bg-nexus-700 rounded-full flex items-center justify-center mx-auto mb-6">
+                <span className="text-2xl font-bold">R</span>
+              </div>
+              <h3 className="text-2xl font-bold mb-4">{t('model.3rs.reduce.title')}</h3>
+              <p className="text-nexus-100">
+                {t('model.3rs.reduce.description')}
+              </p>
+            </div>
+            <div className="text-center">
+              <div className="w-20 h-20 bg-nexus-700 rounded-full flex items-center justify-center mx-auto mb-6">
+                <span className="text-2xl font-bold">R</span>
+              </div>
+              <h3 className="text-2xl font-bold mb-4">{t('model.3rs.refine.title')}</h3>
+              <p className="text-nexus-100">
+                {t('model.3rs.refine.description')}
+              </p>
+            </div>
+            <div className="text-center">
+              <div className="w-20 h-20 bg-nexus-700 rounded-full flex items-center justify-center mx-auto mb-6">
+                <span className="text-2xl font-bold">R</span>
+              </div>
+              <h3 className="text-2xl font-bold mb-4">{t('model.3rs.replace.title')}</h3>
+              <p className="text-nexus-100">
+                {t('model.3rs.replace.description')}
+              </p>
             </div>
           </div>
-        </div>
+        </Container>
+      </section>
+
+      {/* Call to Action */}
+      <section className="py-16 bg-nexus-50">
+        <Container className="text-center">
+          <h2 className="text-2xl font-bold text-nexus-900 mb-4">
+            {t('model.cta2.title')}
+          </h2>
+          <p className="text-nexus-600 mb-8 max-w-2xl mx-auto">
+            {t('model.cta2.subtitle')}
+          </p>
+          <div className="space-x-4">
+            <Button variant="primary" size="lg">
+              {t('model.cta2.specialist')}
+            </Button>
+            <Button variant="outline" size="lg">
+              {t('model.cta2.services')}
+            </Button>
+          </div>
+        </Container>
       </section>
     </div>
   );

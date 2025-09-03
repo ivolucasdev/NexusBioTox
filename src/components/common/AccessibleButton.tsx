@@ -46,8 +46,8 @@ const AccessibleButton: React.FC<AccessibleButtonProps> = ({
       focus:ring-secondary-300 shadow-lg hover:shadow-xl
     `,
     outline: `
-      border-2 border-primary-600 text-primary-600 bg-transparent
-      hover:bg-primary-600 hover:text-white
+      border-2 border-nexus-600 text-nexus-600 bg-transparent
+      hover:bg-nexus-600 hover:text-white
       focus:ring-primary-300
     `
   };

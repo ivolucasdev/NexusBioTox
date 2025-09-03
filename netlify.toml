@@ -10,3 +10,45 @@
 
 [context.production.environment]
   NODE_VERSION = "18"
+
+[[headers]]
+  for = "/*"
+  [ [headers.values] ]
+  Content-Security-Policy = "default-src 'self'; script-src 'self' https://www.googletagmanager.com 'unsafe-inline' 'unsafe-eval'; connect-src 'self' https://sentry.io https://www.google-analytics.com; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; frame-ancestors 'none';"
+  X-Frame-Options = "DENY"
+  X-Content-Type-Options = "nosniff"
+  Referrer-Policy = "strict-origin-when-cross-origin"
+  Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"
+  Permissions-Policy = "geolocation=(), microphone=()"
+
+# Report-only CSP route to collect violations without blocking
+[[headers]]
+  for = "/csp-report"
+  [ [headers.values] ]
+  Content-Security-Policy-Report-Only = "default-src 'self'; report-uri /csp-report-endpoint"
+
+[[headers]]
+  for = "/csp-report-endpoint"
+  [ [headers.values] ]
+  Content-Type = "application/json"
+
+# Caching policy: long cache for fingerprinted assets, no-cache for HTML
+[[headers]]
+  for = "/*.html"
+  [ [headers.values] ]
+  Cache-Control = "no-cache, no-store, must-revalidate"
+
+[[headers]]
+  for = "/assets/*"
+  [ [headers.values] ]
+  Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.js"
+  [ [headers.values] ]
+  Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*.css"
+  [ [headers.values] ]
+  Cache-Control = "public, max-age=31536000, immutable"

@@ -1,427 +1,396 @@
-import React, { useState } from 'react';
-import { MapPin, Phone, Mail, Clock, Send, CheckCircle, Building, Users, Award, Globe } from 'lucide-react';
+﻿import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { MapPin, Phone, Mail, Clock, Send, CheckCircle, AlertCircle } from 'lucide-react';
+import { Container, Button } from '../components/ui';
 
-interface FormData {
-  name: string;
-  email: string;
-  company: string;
-  phone: string;
-  subject: string;
-  message: string;
-  serviceType: string;
-}
-
-const Contact: React.FC = () => {
-  const [formData, setFormData] = useState<FormData>({
+export const Contact: React.FC = () => {
+  const { t } = useTranslation();
+  const [formData, setFormData] = useState({
     name: '',
     email: '',
     company: '',
     phone: '',
-    subject: '',
-    message: '',
-    serviceType: ''
+    service: '',
+    message: ''
   });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [formStatus, setFormStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
+  const [errorMessage, setErrorMessage] = useState<string>('');
 
-  const serviceTypes = [
-    { value: '', label: 'Selecione um serviço' },
-    { value: 'z-tox', label: 'Z-TOX - Toxicidade Geral' },
-    { value: 'z-tox-2', label: 'Z-TOX 2.0 - Toxicidade Avançada' },
-    { value: 'z-neurotox', label: 'Z-NeuroTox - Neurotoxicidade' },
-    { value: 'z-oxistress', label: 'Z-OxiStress - Estresse Oxidativo' },
-    { value: 'z-biomol', label: 'Z-BioMol - Biomarcadores' },
-    { value: 'z-ecotox', label: 'Z-EcoTox - Ecotoxicidade' },
-    { value: 'consultoria', label: 'Consultoria Especializada' },
-    { value: 'parceria', label: 'Parceria de Pesquisa' },
-    { value: 'outro', label: 'Outro' }
+  // Obter valores do i18n com proteção caso as chaves retornem string/undefined
+  const servicesRaw = t('contact.page.services', { returnObjects: true });
+  const services: string[] = Array.isArray(servicesRaw)
+    ? (servicesRaw as string[])
+    : typeof servicesRaw === 'string' && servicesRaw
+    ? [servicesRaw]
+    : [];
+
+  const contactInfo = [
+    {
+      icon: Phone,
+      label: t('contact.page.contactInfo.phone.label') || 'Telefone',
+      value: t('contact.page.contactInfo.phone.value') || '+55 (11) 99999-9999',
+      href: 'tel:+5511999999999'
+    },
+    {
+      icon: Mail,
+      label: t('contact.page.contactInfo.email.label') || 'E-mail',
+      value: t('contact.page.contactInfo.email.value') || 'contato@nexusbiotox.com',
+      href: 'mailto:contato@nexusbiotox.com'
+    },
+    {
+      icon: MapPin,
+      label: t('contact.page.contactInfo.address.label') || 'Endereço',
+      value: t('contact.page.contactInfo.address.value') || '',
+      href: '#'
+    },
+    {
+      icon: Clock,
+      label: t('contact.page.contactInfo.hours.label') || 'Horário',
+      value: t('contact.page.contactInfo.hours.value') || '',
+      href: '#'
+    }
   ];
 
+  const faqRaw = t('contact.page.faq.questions', { returnObjects: true });
+  const faqQuestions: Array<{ question: string; answer: string } > = Array.isArray(faqRaw)
+    ? (faqRaw as Array<{ question: string; answer: string }>)
+    : [];
+
+  const specializedRaw = t('contact.page.specializedService.features', { returnObjects: true });
+  const specializedFeatures: string[] = Array.isArray(specializedRaw)
+    ? (specializedRaw as string[])
+    : typeof specializedRaw === 'string' && specializedRaw
+    ? [specializedRaw]
+    : [];
+
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 2000));
-    
-    setIsSubmitting(false);
-    setIsSubmitted(true);
+    setErrorMessage('');
+
+    // Exigir que todos os campos sejam preenchidos antes do envio
+    const requiredFields: Array<keyof typeof formData> = ['name', 'email', 'company', 'phone', 'service', 'message'];
+    const missing = requiredFields.filter((f) => !formData[f] || formData[f].trim() === '');
+
+    if (missing.length > 0) {
+      setFormStatus('error');
+      setErrorMessage(t('contact.page.form.fillAll') || 'Por favor preencha todos os campos antes de enviar.');
+      return;
+    }
+
+    setFormStatus('sending');
+
+    // Primeiro tenta enviar para um endpoint interno (serverless/function) se existir
+    try {
+      const resp = await fetch('/api/send-email', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          to: 'nexusbiotox.al@gmail.com',
+          subject: `Contato NexusBioTox - ${formData.name}`,
+          payload: formData
+        })
+      });
+
+      if (resp.ok) {
+        setFormStatus('success');
+        setFormData({ name: '', email: '', company: '', phone: '', service: '', message: '' });
+        return;
+      }
+
+      // Se não OK, cairá no fallback abaixo
+      throw new Error('Endpoint retornou erro');
+    } catch (err) {
+      // Fallback: abrir o cliente de email do usuário com mailto:
+      try {
+        const subject = encodeURIComponent(`Contato NexusBioTox - ${formData.name}`);
+        const bodyLines = [
+          `Nome: ${formData.name}`,
+          `E-mail: ${formData.email}`,
+          `Empresa: ${formData.company}`,
+          `Telefone: ${formData.phone}`,
+          `Serviço de Interesse: ${formData.service}`,
+          '',
+          `Mensagem:`,
+          `${formData.message}`
+        ];
+        const body = encodeURIComponent(bodyLines.join('\n'));
+        const mailto = `mailto:nexusbiotox.al@gmail.com?subject=${subject}&body=${body}`;
+
+        // Abre o cliente de e-mail do usuário
+        window.location.href = mailto;
+
+        setFormStatus('success');
+        setFormData({ name: '', email: '', company: '', phone: '', service: '', message: '' });
+        return;
+      } catch (mailtoErr) {
+        console.error('Erro ao abrir mailto fallback', mailtoErr);
+        setFormStatus('error');
+        setErrorMessage(t('contact.page.form.sendError') || 'Erro ao enviar o formulário. Tente novamente mais tarde.');
+        return;
+      }
+    }
   };
 
-  const contactInfo = [
-    {
-      icon: Building,
-      title: 'Escritório Principal',
-      details: [
-        'Rua da Biotecnologia, 123',
-        'São Paulo - SP, 01234-567',
-        'Brasil'
-      ]
-    },
-    {
-      icon: Phone,
-      title: 'Telefone',
-      details: [
-        '+55 (11) 1234-5678',
-        '+55 (11) 9 8765-4321'
-      ]
-    },
-    {
-      icon: Mail,
-      title: 'E-mail',
-      details: [
-        'contato@nexusbiotox.com.br',
-        'comercial@nexusbiotox.com.br'
-      ]
-    },
-    {
-      icon: Clock,
-      title: 'Horário de Atendimento',
-      details: [
-        'Segunda à Sexta: 8h às 18h',
-        'Sábado: 8h às 12h',
-        'Domingo: Fechado'
-      ]
-    }
-  ];
-
-  const stats = [
-    {
-      icon: Users,
-      number: '500+',
-      label: 'Clientes Atendidos',
-      description: 'Empresas e pesquisadores que confiam em nossos serviços'
-    },
-    {
-      icon: Award,
-      number: '1000+',
-      label: 'Projetos Realizados',
-      description: 'Estudos toxicológicos concluídos com excelência'
-    },
-    {
-      icon: Globe,
-      number: '15+',
-      label: 'Países Atendidos',
-      description: 'Alcance internacional com parcerias estratégicas'
-    },
-    {
-      icon: CheckCircle,
-      number: '98%',
-      label: 'Satisfação',
-      description: 'Índice de satisfação dos nossos clientes'
-    }
-  ];
-
-  if (isSubmitted) {
-    return (
-      <div className="min-h-screen bg-white pt-20 flex items-center justify-center">
-        <div className="max-w-md mx-auto text-center px-4">
-          <div className="bg-green-100 rounded-full w-20 h-20 flex items-center justify-center mx-auto mb-6">
-            <CheckCircle className="h-10 w-10 text-green-600" />
-          </div>
-          <h2 className="text-2xl font-bold text-secondary-900 mb-4">Mensagem Enviada!</h2>
-          <p className="text-secondary-600 mb-6">
-            Obrigado pelo seu interesse. Nossa equipe entrará em contato em até 24 horas.
-          </p>
-          <button
-            onClick={() => {
-              setIsSubmitted(false);
-              setFormData({
-                name: '',
-                email: '',
-                company: '',
-                phone: '',
-                subject: '',
-                message: '',
-                serviceType: ''
-              });
-            }}
-            className="bg-primary-600 hover:bg-primary-700 text-white px-6 py-3 rounded-lg font-medium transition-colors duration-200"
-          >
-            Enviar Nova Mensagem
-          </button>
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <div className="min-h-screen bg-white pt-20">
+    <div className="pt-20">
       {/* Hero Section */}
-      <section className="bg-gradient-to-r from-primary-600 to-primary-800 py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <h1 className="text-4xl md:text-5xl font-bold text-white mb-6">
-              Entre em Contato
+      <section className="bg-nexus-gradient text-white py-20">
+        <Container>
+          <div className="text-center max-w-4xl mx-auto">
+            <h1 className="text-4xl md:text-5xl font-bold mb-6">
+              {t('contact.page.hero.title')} <span className="text-nexus-200">{t('contact.page.hero.titleHighlight')}</span>
             </h1>
-            <p className="text-xl text-primary-100 max-w-3xl mx-auto">
-              Pronto para revolucionar seus estudos toxicológicos? Nossa equipe especializada 
-              está aqui para ajudar você a encontrar as melhores soluções.
-            </p>
+            <p className="text-xl text-nexus-100 leading-relaxed">{t('contact.page.hero.description')}</p>
           </div>
-        </div>
+        </Container>
       </section>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        {/* Stats Section */}
-        <section className="mb-16">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {stats.map((stat, index) => (
-              <div key={index} className="text-center p-6 bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300">
-                <div className="bg-primary-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
-                  <stat.icon className="h-8 w-8 text-primary-600" />
-                </div>
-                <div className="text-3xl font-bold text-secondary-900 mb-2">{stat.number}</div>
-                <div className="text-lg font-semibold text-secondary-700 mb-2">{stat.label}</div>
-                <p className="text-sm text-secondary-600">{stat.description}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          {/* Contact Form */}
-          <div className="bg-white rounded-2xl shadow-xl p-8">
-            <h2 className="text-2xl font-bold text-secondary-900 mb-6">
-              Solicite um Orçamento
-            </h2>
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-secondary-700 mb-2">
-                    Nome Completo *
-                  </label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    required
-                    value={formData.name}
-                    onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-secondary-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors duration-200"
-                    placeholder="Seu nome completo"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-secondary-700 mb-2">
-                    E-mail *
-                  </label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    required
-                    value={formData.email}
-                    onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-secondary-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors duration-200"
-                    placeholder="seu@email.com"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div>
-                  <label htmlFor="company" className="block text-sm font-medium text-secondary-700 mb-2">
-                    Empresa/Instituição
-                  </label>
-                  <input
-                    type="text"
-                    id="company"
-                    name="company"
-                    value={formData.company}
-                    onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-secondary-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors duration-200"
-                    placeholder="Nome da empresa"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="phone" className="block text-sm font-medium text-secondary-700 mb-2">
-                    Telefone
-                  </label>
-                  <input
-                    type="tel"
-                    id="phone"
-                    name="phone"
-                    value={formData.phone}
-                    onChange={handleInputChange}
-                    className="w-full px-4 py-3 border border-secondary-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors duration-200"
-                    placeholder="(11) 99999-9999"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label htmlFor="serviceType" className="block text-sm font-medium text-secondary-700 mb-2">
-                  Tipo de Serviço
-                </label>
-                <select
-                  id="serviceType"
-                  name="serviceType"
-                  value={formData.serviceType}
-                  onChange={handleInputChange}
-                  className="w-full px-4 py-3 border border-secondary-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors duration-200"
-                >
-                  {serviceTypes.map((service) => (
-                    <option key={service.value} value={service.value}>
-                      {service.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label htmlFor="subject" className="block text-sm font-medium text-secondary-700 mb-2">
-                  Assunto *
-                </label>
-                <input
-                  type="text"
-                  id="subject"
-                  name="subject"
-                  required
-                  value={formData.subject}
-                  onChange={handleInputChange}
-                  className="w-full px-4 py-3 border border-secondary-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors duration-200"
-                  placeholder="Assunto da sua mensagem"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="message" className="block text-sm font-medium text-secondary-700 mb-2">
-                  Mensagem *
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  required
-                  rows={6}
-                  value={formData.message}
-                  onChange={handleInputChange}
-                  className="w-full px-4 py-3 border border-secondary-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-colors duration-200 resize-none"
-                  placeholder="Descreva seu projeto ou necessidade em detalhes..."
-                />
-              </div>
-
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full bg-primary-600 hover:bg-primary-700 disabled:bg-primary-400 text-white px-8 py-4 rounded-lg font-medium transition-colors duration-200 flex items-center justify-center"
-              >
-                {isSubmitting ? (
-                  <>
-                    <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-2"></div>
-                    Enviando...
-                  </>
-                ) : (
-                  <>
-                    <Send className="h-5 w-5 mr-2" />
-                    Enviar Mensagem
-                  </>
+      {/* Contact Form and Info */}
+      <section className="py-20 bg-nexus-50">
+        <Container>
+          <div className="grid lg:grid-cols-3 gap-12">
+            {/* Contact Form */}
+            <div className="lg:col-span-2">
+              <div className="bg-white p-8 rounded-lg shadow-lg">
+                <h2 className="text-2xl font-bold text-nexus-900 mb-6">{t('contact.page.form.title')}</h2>
+                
+                {formStatus === 'success' && (
+                  <div className="bg-green-50 border border-green-200 rounded-lg p-4 mb-6">
+                    <div className="flex items-center">
+                      <CheckCircle className="w-5 h-5 text-green-600 mr-2" />
+                      <span className="text-green-800 font-medium">{t('contact.page.form.successTitle')}</span>
+                    </div>
+                    <p className="text-green-700 text-sm mt-1">
+                      {t('contact.page.form.successMessage')}
+                    </p>
+                  </div>
                 )}
-              </button>
-            </form>
-          </div>
 
-          {/* Contact Information */}
-          <div className="space-y-8">
-            <div className="bg-gradient-to-br from-primary-50 to-primary-100 rounded-2xl p-8">
-              <h2 className="text-2xl font-bold text-secondary-900 mb-6">
-                Informações de Contato
-              </h2>
-              <div className="space-y-6">
-                {contactInfo.map((info, index) => (
-                  <div key={index} className="flex items-start space-x-4">
-                    <div className="bg-primary-600 rounded-lg p-3 flex-shrink-0">
-                      <info.icon className="h-6 w-6 text-white" />
+                {formStatus === 'error' && (
+                  <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
+                    <div className="flex items-center">
+                      <AlertCircle className="w-5 h-5 text-red-600 mr-2" />
+                      <span className="text-red-800 font-medium">{t('contact.page.form.errorTitle')}</span>
+                    </div>
+                    <p className="text-red-700 text-sm mt-1">
+                      {errorMessage || t('contact.page.form.errorMessage')}
+                    </p>
+                  </div>
+                )}
+
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <label htmlFor="name" className="block text-sm font-medium text-nexus-700 mb-2">
+                        {t('contact.page.form.nameLabel')}
+                      </label>
+                      <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        required
+                        value={formData.name}
+                        onChange={handleInputChange}
+                        className="w-full px-4 py-3 border border-nexus-300 rounded-lg focus:ring-2 focus:ring-nexus-500 focus:border-nexus-500"
+                        placeholder={t('contact.page.form.namePlaceholder')}
+                      />
                     </div>
                     <div>
-                      <h3 className="font-semibold text-secondary-900 mb-2">{info.title}</h3>
-                      {info.details.map((detail, idx) => (
-                        <p key={idx} className="text-secondary-600 text-sm">{detail}</p>
-                      ))}
+                      <label htmlFor="email" className="block text-sm font-medium text-nexus-700 mb-2">
+                        {t('contact.page.form.emailLabel')}
+                      </label>
+                      <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        required
+                        value={formData.email}
+                        onChange={handleInputChange}
+                        className="w-full px-4 py-3 border border-nexus-300 rounded-lg focus:ring-2 focus:ring-nexus-500 focus:border-nexus-500"
+                        placeholder={t('contact.page.form.emailPlaceholder')}
+                      />
                     </div>
                   </div>
-                ))}
+
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <label htmlFor="company" className="block text-sm font-medium text-nexus-700 mb-2">
+                        {t('contact.page.form.companyLabel')}
+                      </label>
+                      <input
+                        type="text"
+                        id="company"
+                        name="company"
+                        value={formData.company}
+                        onChange={handleInputChange}
+                        className="w-full px-4 py-3 border border-nexus-300 rounded-lg focus:ring-2 focus:ring-nexus-500 focus:border-nexus-500"
+                        placeholder={t('contact.page.form.companyPlaceholder')}
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="phone" className="block text-sm font-medium text-nexus-700 mb-2">
+                        {t('contact.page.form.phoneLabel')}
+                      </label>
+                      <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        value={formData.phone}
+                        onChange={handleInputChange}
+                        className="w-full px-4 py-3 border border-nexus-300 rounded-lg focus:ring-2 focus:ring-nexus-500 focus:border-nexus-500"
+                        placeholder={t('contact.page.form.phonePlaceholder')}
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label htmlFor="service" className="block text-sm font-medium text-nexus-700 mb-2">
+                      {t('contact.page.form.serviceLabel')}
+                    </label>
+                    <select
+                      id="service"
+                      name="service"
+                      value={formData.service}
+                      onChange={handleInputChange}
+                      className="w-full px-4 py-3 border border-nexus-300 rounded-lg focus:ring-2 focus:ring-nexus-500 focus:border-nexus-500"
+                    >
+                      <option value="">{t('contact.page.form.servicePlaceholder')}</option>
+                      {services.map((service) => (
+                        <option key={service} value={service}>
+                          {service}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label htmlFor="message" className="block text-sm font-medium text-nexus-700 mb-2">
+                      {t('contact.page.form.messageLabel')}
+                    </label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      required
+                      rows={6}
+                      value={formData.message}
+                      onChange={handleInputChange}
+                      className="w-full px-4 py-3 border border-nexus-300 rounded-lg focus:ring-2 focus:ring-nexus-500 focus:border-nexus-500"
+                      placeholder={t('contact.page.form.messagePlaceholder')}
+                    />
+                  </div>
+
+                  <Button
+                    type="submit"
+                    variant="primary"
+                    size="lg"
+                    className="w-full"
+                    disabled={formStatus === 'sending'}
+                  >
+                    {formStatus === 'sending' ? (
+                      <>
+                        <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white mr-2"></div>
+                        {t('contact.page.form.sending')}
+                      </>
+                    ) : (
+                      <>
+                        <Send className="w-5 h-5 mr-2" />
+                        {t('contact.page.form.sendButton')}
+                      </>
+                    )}
+                  </Button>
+                </form>
               </div>
             </div>
 
-            {/* Why Choose Us */}
-            <div className="bg-white rounded-2xl shadow-lg p-8">
-              <h3 className="text-xl font-bold text-secondary-900 mb-6">
-                Por que Escolher a NexusBioTox?
-              </h3>
-              <div className="space-y-4">
-                <div className="flex items-start space-x-3">
-                  <CheckCircle className="h-5 w-5 text-green-500 mt-1 flex-shrink-0" />
-                  <p className="text-secondary-600">
-                    <strong>Expertise Comprovada:</strong> Mais de 10 anos de experiência em toxicologia
-                  </p>
-                </div>
-                <div className="flex items-start space-x-3">
-                  <CheckCircle className="h-5 w-5 text-green-500 mt-1 flex-shrink-0" />
-                  <p className="text-secondary-600">
-                    <strong>Tecnologia Avançada:</strong> Equipamentos de última geração para análises precisas
-                  </p>
-                </div>
-                <div className="flex items-start space-x-3">
-                  <CheckCircle className="h-5 w-5 text-green-500 mt-1 flex-shrink-0" />
-                  <p className="text-secondary-600">
-                    <strong>Modelos Alternativos:</strong> Pioneiros no uso de zebrafish no Brasil
-                  </p>
-                </div>
-                <div className="flex items-start space-x-3">
-                  <CheckCircle className="h-5 w-5 text-green-500 mt-1 flex-shrink-0" />
-                  <p className="text-secondary-600">
-                    <strong>Resultados Confiáveis:</strong> Protocolos validados seguindo BPL
-                  </p>
-                </div>
-                <div className="flex items-start space-x-3">
-                  <CheckCircle className="h-5 w-5 text-green-500 mt-1 flex-shrink-0" />
-                  <p className="text-secondary-600">
-                    <strong>Suporte Completo:</strong> Acompanhamento personalizado do início ao fim
-                  </p>
+            {/* Contact Info */}
+            <div className="space-y-6">
+              <div className="bg-white p-6 rounded-lg shadow-lg">
+                <h3 className="text-xl font-bold text-nexus-900 mb-6">{t('contact.page.contactInfo.title')}</h3>
+                <div className="space-y-4">
+                  {contactInfo.map((info, index) => {
+                    const Icon = info.icon as React.ComponentType<React.SVGProps<SVGSVGElement>>;
+                    return (
+                      <div key={index} className="flex items-start">
+                        <div className="flex-shrink-0">
+                          <Icon className="w-6 h-6 text-nexus-500 mt-1" aria-hidden="true" />
+                        </div>
+                        <div className="ml-4">
+                          <div className="text-sm font-medium text-nexus-900">{info.label}</div>
+                          {info.href ? (
+                            <a href={info.href} className="text-sm text-nexus-600 hover:underline">
+                              {info.value}
+                            </a>
+                          ) : (
+                            <div className="text-sm text-nexus-600">{info.value}</div>
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
-            </div>
 
-            {/* Emergency Contact */}
-            <div className="bg-red-50 border border-red-200 rounded-2xl p-6">
-              <h3 className="text-lg font-bold text-red-900 mb-3">
-                Contato de Emergência
-              </h3>
-              <p className="text-red-700 text-sm mb-3">
-                Para situações urgentes relacionadas à segurança ou emergências toxicológicas:
-              </p>
-              <div className="flex items-center space-x-2">
-                <Phone className="h-4 w-4 text-red-600" />
-                <span className="font-semibold text-red-900">+55 (11) 9 9999-0000</span>
+              <div className="bg-nexus-gradient text-white p-6 rounded-lg">
+                <h3 className="text-xl font-bold mb-4">{t('contact.page.specializedService.title')}</h3>
+                <p className="text-nexus-100 mb-4">{t('contact.page.specializedService.description')}</p>
+                <ul className="space-y-2 text-nexus-100">
+                  {specializedFeatures.length > 0 ? (
+                    specializedFeatures.map((feature, index) => (
+                      <li key={index} className="flex items-start">
+                        <CheckCircle className="w-5 h-5 text-nexus-200 mr-3" />
+                        <span>{feature}</span>
+                      </li>
+                    ))
+                  ) : (
+                    <li className="text-nexus-100 text-sm">{t('contact.page.specializedService.empty') || 'Serviços especializados disponíveis mediante contato.'}</li>
+                  )}
+                </ul>
               </div>
-              <p className="text-xs text-red-600 mt-2">Disponível 24h para emergências</p>
+
+              <div className="bg-white p-6 rounded-lg shadow-lg">
+                <h3 className="text-xl font-bold text-nexus-900 mb-4">{t('contact.page.otherInfo.title') || ''}</h3>
+                <div className="space-y-3">
+                  {/* adicionais: horário, endereço ou links */}
+                </div>
+              </div>
             </div>
           </div>
-        </div>
+        </Container>
+      </section>
 
-        {/* Map Section */}
-        <section className="mt-16">
-          <h2 className="text-2xl font-bold text-secondary-900 mb-8 text-center">Nossa Localização</h2>
-          <div className="bg-secondary-100 rounded-2xl h-96 flex items-center justify-center">
-            <div className="text-center">
-              <MapPin className="h-16 w-16 text-secondary-400 mx-auto mb-4" />
-              <p className="text-secondary-600">Mapa interativo será implementado em breve</p>
-              <p className="text-sm text-secondary-500 mt-2">
-                Rua da Biotecnologia, 123 - São Paulo, SP
-              </p>
-            </div>
+      {/* FAQ Section */}
+      <section className="py-20 bg-white">
+        <Container>
+          <div className="text-center mb-16">
+            <h2 className="text-3xl font-bold text-nexus-900 mb-4">{t('contact.page.faq.title') || 'Perguntas Frequentes'}</h2>
+            <p className="text-nexus-600 max-w-2xl mx-auto">{t('contact.page.faq.description') || ''}</p>
           </div>
-        </section>
-      </div>
+
+          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            { /* Only render FAQ items if present (already handled above), leave placeholder if empty */ }
+            {faqQuestions.length === 0 && (
+              <div className="p-6 text-center text-nexus-600">{t('contact.page.faq.noItems') || ''}</div>
+            )}
+          </div>
+        </Container>
+      </section>
+
+      {/* Map Section */}
+      <section className="py-16 bg-nexus-50">
+        <Container>
+          {/* Se existir coordenadas/iframe no arquivo de tradução ou configuração, renderize o mapa aqui. */}
+          {t('contact.page.map.embed') ? (
+            <div className="w-full h-64 bg-gray-100 rounded">{/* embed map placeholder */}</div>
+          ) : null}
+        </Container>
+      </section>
     </div>
   );
 };

@@ -29,11 +29,11 @@ const ProfessionalCard: React.FC<ProfessionalCardProps> = ({
   const getVariantClasses = () => {
     switch (variant) {
       case 'featured':
-        return 'bg-gradient-to-br from-primary-50 to-primary-100 border-primary-200 shadow-professional-lg';
+        return 'bg-gradient-to-br from-primary-50 to-primary-100 border-nexus-200 shadow-professional-lg';
       case 'minimal':
-        return 'bg-white border-secondary-200 shadow-md hover:shadow-professional';
+        return 'bg-white border-nexus-200 shadow-md hover:shadow-professional';
       default:
-        return 'bg-white border-secondary-100 shadow-professional hover:shadow-professional-lg';
+        return 'bg-white border-nexus-100 shadow-professional hover:shadow-professional-lg';
     }
   };
 
@@ -58,14 +58,14 @@ const ProfessionalCard: React.FC<ProfessionalCardProps> = ({
         {/* Header */}
         <div className="mb-6">
           {subtitle && (
-            <p className="text-sm font-medium text-primary-600 mb-2 tracking-wide uppercase">
+            <p className="text-sm font-medium text-nexus-600 mb-2 tracking-wide uppercase">
               {subtitle}
             </p>
           )}
-          <h3 className="text-xl font-bold text-secondary-900 mb-3 group-hover:text-primary-700 transition-colors duration-300">
+          <h3 className="text-xl font-bold text-nexus-900 mb-3 group-hover:text-nexus-700 transition-colors duration-300">
             {title}
           </h3>
-          <p className="text-secondary-600 leading-relaxed">
+          <p className="text-nexus-600 leading-relaxed">
             {description}
           </p>
         </div>
@@ -75,8 +75,8 @@ const ProfessionalCard: React.FC<ProfessionalCardProps> = ({
           <div className="mb-6">
             <ul className="space-y-2">
               {features.slice(0, 3).map((feature, index) => (
-                <li key={index} className="flex items-start text-sm text-secondary-700">
-                  <div className="w-1.5 h-1.5 bg-primary-500 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                <li key={index} className="flex items-start text-sm text-nexus-700">
+                  <div className="w-1.5 h-1.5 bg-nexus-500 rounded-full mt-2 mr-3 flex-shrink-0"></div>
                   {feature}
                 </li>
               ))}
@@ -90,7 +90,7 @@ const ProfessionalCard: React.FC<ProfessionalCardProps> = ({
             {action.href ? (
               <a
                 href={action.href}
-                className="inline-flex items-center text-primary-700 hover:text-primary-800 font-semibold text-sm group-hover:translate-x-1 transition-all duration-300"
+                className="inline-flex items-center text-nexus-700 hover:text-nexus-800 font-semibold text-sm group-hover:translate-x-1 transition-all duration-300"
               >
                 {action.text}
                 <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform duration-300" />
@@ -98,7 +98,7 @@ const ProfessionalCard: React.FC<ProfessionalCardProps> = ({
             ) : (
               <button
                 onClick={action.onClick}
-                className="inline-flex items-center text-primary-700 hover:text-primary-800 font-semibold text-sm group-hover:translate-x-1 transition-all duration-300"
+                className="inline-flex items-center text-nexus-700 hover:text-nexus-800 font-semibold text-sm group-hover:translate-x-1 transition-all duration-300"
               >
                 {action.text}
                 <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform duration-300" />
