@@ -29,16 +29,16 @@ exports.handler = async (event, context) => {
 
   const { to, subject, payload } = body;
 
-  if (!to || !subject || !payload) {
-    return { statusCode: 400, headers, body: JSON.stringify({ error: 'Missing required fields: to, subject, payload' }) };
+  if (!to || !subject) {
+    return { statusCode: 400, headers, body: JSON.stringify({ error: 'Missing required fields: to, subject' }) };
   }
 
   // Check SMTP configuration in environment variables
   const SMTP_HOST = process.env.SMTP_HOST;
-  const SMTP_PORT = process.env.SMTP_PORT ? parseInt(process.env.SMTP_PORT, 10) : undefined;
+  const SMTP_PORT = process.env.SMTP_PORT ? parseInt(process.env.SMTP_PORT, 10) : 587;
   const SMTP_USER = process.env.SMTP_USER;
   const SMTP_PASS = process.env.SMTP_PASS;
-  const FROM_EMAIL = process.env.FROM_EMAIL || SMTP_USER;
+  const FROM_EMAIL = process.env.SMTP_FROM || SMTP_USER;
 
   if (!SMTP_HOST || !SMTP_PORT || !SMTP_USER || !SMTP_PASS || !FROM_EMAIL) {
     console.error('SMTP not configured. Set SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS and FROM_EMAIL.');
@@ -55,7 +55,7 @@ exports.handler = async (event, context) => {
     transporter = nodemailer.createTransport({
       host: SMTP_HOST,
       port: SMTP_PORT,
-      secure: SMTP_PORT === 465, // true for 465, false for other ports
+      secure: process.env.SMTP_SECURE === 'true', // true for 465, false for other ports
       auth: {
         user: SMTP_USER,
         pass: SMTP_PASS

@@ -2,6 +2,7 @@
 import { useTranslation } from 'react-i18next';
 import { MapPin, Phone, Mail, Clock, Send, CheckCircle, AlertCircle } from 'lucide-react';
 import { Container, Button } from '../components/ui';
+import { COMPANY_INFO } from '../data/constants';
 
 export const Contact: React.FC = () => {
   const { t } = useTranslation();
@@ -28,19 +29,19 @@ export const Contact: React.FC = () => {
     {
       icon: Phone,
       label: t('contact.page.contactInfo.phone.label') || 'Telefone',
-      value: t('contact.page.contactInfo.phone.value') || '+55 (11) 99999-9999',
-      href: 'tel:+5511999999999'
+      value: COMPANY_INFO.contact.phone || (t('contact.page.contactInfo.phone.value') as string) || '+55 (11) 99999-9999',
+      href: `tel:${COMPANY_INFO.contact.phone?.replace(/[^+0-9]/g, '') || ''}`
     },
     {
       icon: Mail,
       label: t('contact.page.contactInfo.email.label') || 'E-mail',
-      value: t('contact.page.contactInfo.email.value') || 'contato@nexusbiotox.com',
-      href: 'mailto:contato@nexusbiotox.com'
+      value: COMPANY_INFO.contact.email || (t('contact.page.contactInfo.email.value') as string) || 'contato@nexusbiotox.com',
+      href: `mailto:${COMPANY_INFO.contact.email || 'contato@nexusbiotox.com'}`
     },
     {
       icon: MapPin,
       label: t('contact.page.contactInfo.address.label') || 'Endereço',
-      value: t('contact.page.contactInfo.address.value') || '',
+      value: t('contact.page.contactInfo.address.value') || COMPANY_INFO.contact.location || '',
       href: '#'
     },
     {
@@ -53,7 +54,7 @@ export const Contact: React.FC = () => {
 
   const faqRaw = t('contact.page.faq.questions', { returnObjects: true });
   const faqQuestions: Array<{ question: string; answer: string } > = Array.isArray(faqRaw)
-    ? (faqRaw as Array<{ question: string; answer: string }>)
+    ? (faqRaw as Array<{ question: string; answer: string }> )
     : [];
 
   const specializedRaw = t('contact.page.specializedService.features', { returnObjects: true });
@@ -92,7 +93,7 @@ export const Contact: React.FC = () => {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          to: 'nexusbiotox.al@gmail.com',
+          to: COMPANY_INFO.contact.email || 'nexusbiotox.al@gmail.com',
           subject: `Contato NexusBioTox - ${formData.name}`,
           payload: formData
         })
@@ -121,7 +122,7 @@ export const Contact: React.FC = () => {
           `${formData.message}`
         ];
         const body = encodeURIComponent(bodyLines.join('\n'));
-        const mailto = `mailto:nexusbiotox.al@gmail.com?subject=${subject}&body=${body}`;
+        const mailto = `mailto:${COMPANY_INFO.contact.email || 'nexusbiotox.al@gmail.com'}?subject=${subject}&body=${body}`;
 
         // Abre o cliente de e-mail do usuário
         window.location.href = mailto;
@@ -137,6 +138,10 @@ export const Contact: React.FC = () => {
       }
     }
   };
+
+  // WhatsApp business (placeholder) - se tiver número oficial, substitua
+  const whatsappNumber = COMPANY_INFO.contact.phone || '+5582999853884';
+  const whatsappHref = `https://wa.me/${whatsappNumber.replace(/[^0-9]/g, '')}`;
 
   return (
     <div className="pt-20">
@@ -334,6 +339,13 @@ export const Contact: React.FC = () => {
                       </div>
                     );
                   })}
+
+                  <div className="mt-4">
+                    <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center bg-nexus-green text-white px-3 py-2 rounded">
+                      {/* WhatsApp icon is emoji placeholder */}
+                      💬 WhatsApp Business
+                    </a>
+                  </div>
                 </div>
               </div>
 
@@ -374,7 +386,7 @@ export const Contact: React.FC = () => {
           </div>
 
           <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            { /* Only render FAQ items if present (already handled above), leave placeholder if empty */ }
+            { /* Only render FAQ items if present (already handled acima), leave placeholder if empty */ }
             {faqQuestions.length === 0 && (
               <div className="p-6 text-center text-nexus-600">{t('contact.page.faq.noItems') || ''}</div>
             )}

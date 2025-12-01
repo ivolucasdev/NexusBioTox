@@ -7,3 +7,4 @@ export { TestCard } from './TestCard';
 export { Image } from './Image';
 export { LanguageSelector } from './LanguageSelector';
 export { ScrollToTop } from './ScrollToTop';
+export { Card, CardHeader, CardContent } from './Card';

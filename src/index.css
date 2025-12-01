@@ -1,38 +1,279 @@
+/* stylelint-disable */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@300;400;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root{
-  --nexus-blue: #005B96;
-  --nexus-green: #4CAF50;
-  --nexus-gray: #555555;
-}
-
 @layer base {
-  html, body, #root { height: 100%; }
-  body { @apply bg-white text-[var(--nexus-gray)]; font-family: 'Open Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; }
-  h1,h2,h3,h4,h5{ font-family: 'Montserrat', 'Segoe UI', Roboto, Arial; color: var(--nexus-blue); }
-}
+  :root {
+    /* Nexus palette (from tailwind.config.js) */
+    --nexus-50: #eef7fb;
+    --nexus-100: #d6eef8;
+    --nexus-200: #afdef0;
+    --nexus-300: #7ccfed;
+    --nexus-400: #4ba3d9;
+    --nexus-500: #005B96;
+    --nexus-600: #00497a;
+    --nexus-700: #00345c;
+    --nexus-800: #00243f;
+    --nexus-900: #001225;
+    --nexus-blue: var(--nexus-500);
 
-@layer components {
+    /* Nexus green */
+    --nexus-green-50: #e8f5e9;
+    --nexus-green-100: #c8e6c9;
+    --nexus-green-200: #a5d6a7;
+    --nexus-green-300: #81c784;
+    --nexus-green-400: #66bb6a;
+    --nexus-green-500: #4caf50;
+    --nexus-green-600: #43a047;
+    --nexus-green-700: #388e3c;
+    --nexus-green-800: #2e7d32;
+    --nexus-green-900: #1b5e20;
+    --nexus-green: var(--nexus-green-500);
+
+    /* Nexus gray */
+    --nexus-gray-50: #f7f7f7;
+    --nexus-gray-100: #efefef;
+    --nexus-gray-200: #e0e0e0;
+    --nexus-gray-300: #cfcfcf;
+    --nexus-gray-400: #afafaf;
+    --nexus-gray-500: #777777;
+    --nexus-gray-600: #666666;
+    --nexus-gray-700: #555555;
+    --nexus-gray-800: #444444;
+    --nexus-gray-900: #2b2b2b;
+    --nexus-gray: var(--nexus-gray-700);
+
+    /* semantic support */
+    --nexus-accent: #00b3ff;
+    --nexus-action: #2a9d8f;
+
+    /* Design system HSL tokens (light) - preserved */
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 216 98% 52%; /* Blue */
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+    --radius: 0.5rem;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+    --chart-1: 34 100% 44%;
+    --chart-2: 189 100% 38%;
+    --chart-3: 209 100% 32%;
+    --chart-4: 42 100% 50%;
+    --chart-5: 33 100% 50%;
+
+    /* Fonts */
+    --font-heading: 'Inter', sans-serif;
+    --font-body: 'Inter', sans-serif;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 84% 4.9%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  /* Preserve existing global rules */
+  html, body, #root{
+    height: 100%;
+  }
+
+  html{
+    scroll-behavior: smooth;
+  }
+
+  body{
+    font-family: var(--font-body), system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    font-feature-settings: 'liga' 1;
+    color: var(--nexus-gray);
+    background: hsl(var(--background));
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+
+  /* Skip link for keyboard users */
+  .skip-link{
+    @apply sr-only focus:not-sr-only absolute left-4 top-4 z-50 bg-white text-nexus-700 p-2 rounded shadow;
+  }
+
+  /* Accessible focus ring */
+  :focus{
+    outline: 2px solid var(--nexus-green);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 3px rgba(76,175,80,0.22);
+  }
+
+  h1,h2,h3,h4,h5{
+    @apply font-heading text-nexus-900;
+  }
+
+  /* Utility to visually hide but remain accessible */
+  .sr-only{
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+  }
+
+  /* Improved image defaults */
+  img{
+    @apply max-w-full h-auto block;
+  }
+
+  /* Buttons */
   .btn-primary{
-    @apply inline-flex items-center justify-center px-4 py-2 rounded-md text-white;
-    background-color: var(--nexus-green);
+    @apply bg-nexus-green text-white font-medium rounded-md px-4 py-2 hover:bg-nexus-green-600 focus:ring-2 focus:ring-nexus-green-300;
   }
-  .btn-outline{
-    @apply inline-flex items-center justify-center px-4 py-2 rounded-md text-[var(--nexus-blue)] border;
-    border-color: var(--nexus-blue);
-    background-color: transparent;
+
+  /* Responsive container tweak */
+  .container-lg{
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
   }
-  .sr-only{ position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-  .skip-link{ position: absolute; left: -9999px; top: auto; width: 1px; height: 1px; overflow: hidden; }
-  .skip-link:focus{ left: 1rem; top: 1rem; width: auto; height: auto; background: white; padding: 0.5rem 1rem; border-radius: 4px; z-index: 9999; }
+
+  /* gradient background for hero */
+  .bg-nexus-gradient{
+    /* Gradient matching visual reference: deep blue -> nexus blue -> accent teal -> nexus green */
+    background-image: 
+      linear-gradient(90deg,
+        var(--nexus-700, #00345c) 0%,
+        var(--nexus-500, #005B96) 25%,
+        var(--nexus-accent, #00b3ff) 60%,
+        var(--nexus-green, #4caf50) 100%
+      ),
+      /* subtle vertical stripe texture for depth */
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.03) 0 2px, transparent 2px 4px);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+
+  /* Dark mode variant for the same gradient — used when .dark is present on root */
+  .dark .bg-nexus-gradient,
+  .bg-nexus-gradient-dark{
+    background-image: 
+      linear-gradient(90deg,
+        rgba(0,0,0,0.7) 0%,
+        var(--nexus-800, #00243f) 20%,
+        var(--nexus-600, #00497a) 50%,
+        rgba(20,40,30,0.85) 80%,
+        var(--nexus-green, #4caf50) 100%
+      ),
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.02) 0 2px, transparent 2px 4px);
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
 }
 
-/* small accessibility utilities */
-.focus-outline:focus{ outline: 3px solid var(--nexus-blue); outline-offset: 2px; }
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
 
-/* gradient background for hero */
-.bg-nexus-gradient{
-  background: linear-gradient(90deg, var(--nexus-blue) 0%, rgba(0,91,150,0.85) 35%, var(--nexus-green) 100%);
+  /* Animations for hero and sections */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fadeInUp {
+    animation: fadeInUp 480ms ease-out both;
+  }
+
+  @keyframes floatY {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+  }
+
+  .animate-float {
+    animation: floatY 8s ease-in-out infinite;
+    transform-origin: center;
+  }
+
+  @keyframes pulseSlow {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.02); opacity: 0.95; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .animate-pulse-slow {
+    animation: pulseSlow 10s ease-in-out infinite;
+  }
+
+  /* Fallback utility for small animation delays (Tailwind provides .delay-200 but adding safe fallback) */
+  .delay-200 { animation-delay: 200ms; }
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.no-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
 }

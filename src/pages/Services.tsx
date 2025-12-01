@@ -12,23 +12,16 @@ const Services: React.FC = () => {
   const { t } = useTranslation();
   const [selectedService, setSelectedService] = useState<number | null>(null);
 
-  const serviceDetails = t('services.page.serviceDetails', { returnObjects: true }) as Array<{
-    name: string;
-    fullName: string;
-    description: string;
-    duration: string;
-    parameters: string[];
-    applications: string[];
-    price: string;
-    deliveryTime: string;
-  }>;
+  const serviceDetailsRaw = t('services.page.serviceDetails', { returnObjects: true }) as unknown;
+  const serviceDetails = Array.isArray(serviceDetailsRaw) ? serviceDetailsRaw as Array<any> : [];
 
-  const processData = t('services.process', { returnObjects: true }) as {
-    consultation: { title: string; description: string };
-    proposal: { title: string; description: string };
-    execution: { title: string; description: string };
-    analysis: { title: string; description: string };
-    report: { title: string; description: string };
+  const processDataRaw = t('services.process', { returnObjects: true }) as unknown;
+  const processData = typeof processDataRaw === 'object' && processDataRaw ? processDataRaw as any : {
+    consultation: { title: 'Consulta', description: '' },
+    proposal: { title: 'Proposta', description: '' },
+    execution: { title: 'Execução', description: '' },
+    analysis: { title: 'Análise', description: '' },
+    report: { title: 'Laudo', description: '' }
   };
 
   const process = [
@@ -39,28 +32,24 @@ const Services: React.FC = () => {
     { step: 5, title: processData.report.title, description: processData.report.description }
   ];
 
-  const benefits = t('services.page.benefits.list', { returnObjects: true }) as Array<{
-    title: string;
-    description: string;
-  }>;
+  const benefitsRaw = t('services.page.benefits.list', { returnObjects: true });
+  const benefits = Array.isArray(benefitsRaw) ? benefitsRaw as Array<any> : [];
 
   const benefitsWithIcons = [
-    { ...benefits[0], icon: Clock },
-    { ...benefits[1], icon: Award },
-    { ...benefits[2], icon: Shield },
-    { ...benefits[3], icon: CheckCircle }
+    { ...(benefits[0] || { title: 'Entrega rápida', description: 'Resultados em dias' }), icon: Clock },
+    { ...(benefits[1] || { title: 'Reconhecimento', description: 'Qualidade e ciência' }), icon: Award },
+    { ...(benefits[2] || { title: 'Conformidade', description: 'Regulação e segurança' }), icon: Shield },
+    { ...(benefits[3] || { title: 'Confiança', description: 'Relatórios claros' }), icon: CheckCircle }
   ];
 
-  const sectors = t('services.page.sectors.list', { returnObjects: true }) as Array<{
-    title: string;
-    description: string;
-  }>;
+  const sectorsRaw = t('services.page.sectors.list', { returnObjects: true });
+  const sectors = Array.isArray(sectorsRaw) ? sectorsRaw as Array<any> : [];
 
   const sectorsWithIcons = [
-    { ...sectors[0], icon: FlaskConical },
-    { ...sectors[1], icon: Heart },
-    { ...sectors[2], icon: Leaf },
-    { ...sectors[3], icon: Beaker }
+    { ...(sectors[0] || { title: 'Cosméticos', description: '' }), icon: FlaskConical },
+    { ...(sectors[1] || { title: 'Fármacos', description: '' }), icon: Heart },
+    { ...(sectors[2] || { title: 'Agro', description: '' }), icon: Leaf },
+    { ...(sectors[3] || { title: 'Pesquisa', description: '' }), icon: Beaker }
   ];
 
   return (
@@ -82,88 +71,84 @@ const Services: React.FC = () => {
         </Container>
       </section>
 
-      {/* Nossos Testes */}
-      <section className="py-20 bg-white">
+      {/* Services — alternating showcase (updated layout) */}
+      <section className="py-20 bg-gray-50">
         <Container>
-          <div className="text-center mb-16">
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">{t('services.page.portfolioSection.title')}</h2>
-            <p className="text-gray-600 max-w-2xl mx-auto">
-              {t('services.page.portfolioSection.description')}
-            </p>
-          </div>
+          <div className="space-y-16">
+            {TEST_TYPES.map((service, index) => {
+              const Icon = service.icon as any;
+              const isReversed = index % 2 === 1;
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-            {TEST_TYPES.map((test, index) => (
-              <div
-                key={index}
-                className="cursor-pointer"
-                onClick={() => setSelectedService(selectedService === index ? null : index)}
-              >
-                <TestCard test={test} onLearnMore={() => setSelectedService(selectedService === index ? null : index)} />
-              </div>
-            ))}
-          </div>
-
-          {/* Detalhes do Serviço Selecionado */}
-          {selectedService !== null && (
-            <div className="bg-gradient-to-r from-nexus-50 to-biotox-50 p-8 rounded-lg">
-              <div className="grid lg:grid-cols-2 gap-8">
-                <div>
-                  <h3 className="text-2xl font-bold text-gray-900 mb-2">
-                    {serviceDetails[selectedService].fullName}
-                  </h3>
-                  <p className="text-gray-600 mb-6">{serviceDetails[selectedService].description}</p>
-                  
-                  <div className="space-y-4">
-                    <div>
-                      <h4 className="font-semibold text-gray-900 mb-2">{t('services.page.serviceInfo.parametersTitle')}</h4>
-                      <ul className="space-y-1">
-                        {serviceDetails[selectedService].parameters.map((param, i) => (
-                          <li key={i} className="flex items-center text-sm text-gray-600">
-                            <CheckCircle className="w-4 h-4 text-green-500 mr-2" />
-                            {param}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                    
-                    <div>
-                      <h4 className="font-semibold text-gray-900 mb-2">{t('services.page.serviceInfo.applicationsTitle')}</h4>
-                      <ul className="space-y-1">
-                        {serviceDetails[selectedService].applications.map((app, i) => (
-                          <li key={i} className="flex items-center text-sm text-gray-600">
-                            <ArrowRight className="w-4 h-4 text-nexus-500 mr-2" />
-                            {app}
-                          </li>
-                        ))}
-                      </ul>
+              return (
+                <div
+                  key={service.name}
+                  id={service.detailsLink?.replace(/^\//, '') || `service-${index}`}
+                  className={`flex flex-col lg:flex-row items-center gap-8 ${isReversed ? 'lg:flex-row-reverse' : ''}`}
+                >
+                  <div className="lg:w-1/2 w-full">
+                    <div className="rounded-lg overflow-hidden shadow-lg group">
+                      <div className="relative h-64 bg-gray-100">
+                        <img
+                          src={service.image}
+                          alt={service.name}
+                          className="w-full h-full object-cover transform transition-transform duration-500 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
+                        <div className="absolute left-6 bottom-6 flex items-center gap-3">
+                          <div className="w-14 h-14 rounded-full bg-nexus-blue/80 flex items-center justify-center text-white">
+                            <Icon className="w-6 h-6" />
+                          </div>
+                        </div>
+                      </div>
                     </div>
                   </div>
-                </div>
-                
-                <div className="bg-white p-6 rounded-lg">
-                  <h4 className="font-bold text-gray-900 mb-4">{t('services.page.serviceInfo.title')}</h4>
-                  <div className="space-y-3">
-                    <div className="flex justify-between">
-                      <span className="text-gray-600">{t('services.page.serviceInfo.duration')}</span>
-                      <span className="font-medium">{serviceDetails[selectedService].duration}</span>
+
+                  <div className="lg:w-1/2 w-full space-y-4">
+                    <h2 className="text-3xl font-bold text-nexus-900">{service.name}</h2>
+                    <p className="text-lg text-nexus-600">{service.description}</p>
+
+                    <p className="text-gray-600 leading-relaxed">{ /* preserve existing rich text from translations if available */ }
+                      {service.detailsLink ? '' : ''}
+                    </p>
+
+                    <div className="flex items-center gap-4 mt-4">
+                      <a href="/orcamento" className="inline-block">
+                        <Button className="bg-nexus-green hover:bg-nexus-darkGreen text-white flex items-center gap-2">
+                          Solicitar Orçamento
+                          <ArrowRight className="w-4 h-4" />
+                        </Button>
+                      </a>
+
+                      <button
+                        onClick={() => setSelectedService(selectedService === index ? null : index)}
+                        className="text-sm text-nexus-blue underline"
+                        aria-expanded={selectedService === index}
+                        aria-controls={service.detailsLink?.replace(/^\//, '') || `service-${index}`}
+                      >
+                        {selectedService === index ? 'Ocultar detalhes' : 'Ver detalhes'}
+                      </button>
                     </div>
-                    <div className="flex justify-between">
-                      <span className="text-gray-600">{t('services.page.serviceInfo.deliveryTime')}</span>
-                      <span className="font-medium">{serviceDetails[selectedService].deliveryTime}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-gray-600">{t('services.page.serviceInfo.price')}</span>
-                      <span className="font-medium text-nexus-600">{serviceDetails[selectedService].price}</span>
-                    </div>
+
+                    {selectedService === index && serviceDetails[index] && (
+                      <div className="mt-6 bg-white p-4 rounded-md shadow-sm border">
+                        <h3 className="font-semibold text-nexus-900 mb-2">{serviceDetails[index].fullName}</h3>
+                        <p className="text-gray-600 mb-2">{serviceDetails[index].description}</p>
+                        <div className="text-sm text-gray-600">
+                          {Array.isArray(serviceDetails[index].parameters) && (
+                            <ul className="list-disc list-inside space-y-1">
+                              {serviceDetails[index].parameters.map((p: string, i: number) => (
+                                <li key={i}>{p}</li>
+                              ))}
+                            </ul>
+                          )}
+                        </div>
+                      </div>
+                    )}
                   </div>
-                  <Button variant="primary" className="w-full mt-6">
-                    {t('services.page.serviceInfo.requestButton')}
-                  </Button>
                 </div>
-              </div>
-            </div>
-          )}
+              );
+            })}
+          </div>
         </Container>
       </section>
 

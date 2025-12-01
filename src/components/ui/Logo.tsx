@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { LOGOS } from '../../assets/images';
 
 interface LogoProps {
@@ -20,13 +20,22 @@ export const Logo: React.FC<LogoProps> = ({
   };
 
   const logoSrc = LOGOS.horizontal[variant] || LOGOS.horizontal.gradient;
+  const location = useLocation();
+
+  const handleClick = (e: React.MouseEvent) => {
+    if (location.pathname === '/') {
+      // already on home — smooth scroll to top instead of navigating
+      e.preventDefault();
+      try { window.scrollTo({ top: 0, left: 0, behavior: 'smooth' }); } catch (err) { /* noop */ }
+    }
+  };
 
   return (
-    <Link to="/">
+    <Link to="/" onClick={handleClick}>
       <img
         src={logoSrc}
         alt="Nexus BioTox"
-        className={`${sizeClasses[size]} w-auto hover:opacity-80 transition-opacity cursor-pointer ${className}`}
+        className={`${sizeClasses[size]} w-auto hover:opacity-80 transition-transform transform hover:scale-105 cursor-pointer ${className}`}
       />
     </Link>
   );

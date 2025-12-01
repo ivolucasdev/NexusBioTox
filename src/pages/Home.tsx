@@ -1,206 +1,262 @@
-import React from 'react';
+import React, { useRef, useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import { CheckCircle, ArrowRight } from 'lucide-react';
 import {
-  HeroSection,
   AlternativeModelsSection,
 } from '../components/sections';
-import { Container } from '../components/ui';
+import { Container, Button } from '../components/ui';
+import { TEST_TYPES } from '../data/constants';
 
 export const Home: React.FC = () => {
+  const SLOGAN = 'Líder no uso de modelos alternativos in vivo para testes toxicológicos no Brasil';
+  const SUBSLOGAN = 'Inovação que conecta ciências, segurança e futuro.';
+  const modelsRef = useRef<HTMLElement | null>(null);
+  const [isDark, setIsDark] = useState(false);
+
+  useEffect(() => {
+    try {
+      setIsDark(document.documentElement.classList.contains('dark'));
+    } catch (e) {
+      setIsDark(false);
+    }
+  }, []);
+
+  // mapear ícones dos serviços para uso nos diferenciais (com fallback)
+  const Icon0 = (TEST_TYPES[0]?.icon as any) || null;
+  const Icon1 = (TEST_TYPES[1]?.icon as any) || null;
+  const Icon2 = (TEST_TYPES[2]?.icon as any) || null;
+  const Icon3 = (TEST_TYPES[3]?.icon as any) || null;
+
+  const scrollToModels = () => {
+    const el = document.getElementById('differentials') as HTMLElement | null;
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
     <main>
-      <HeroSection />
+      {/* Hero Section - inspirado no exemplo funcional */}
+      <section className="relative min-h-[72vh] flex items-center justify-center overflow-hidden pt-20">
+        {/* Animated Gradient Background (hex fallback to ensure colors if theme tokens missing) */}
+        <div
+          className={`absolute inset-0 -z-20 ${isDark ? 'bg-nexus-gradient-dark' : 'bg-nexus-gradient'}`}
+          aria-hidden="true"
+        />
 
-      <section aria-labelledby="differentials" className="py-16 bg-white">
-        <Container>
-          <h2 id="differentials" className="text-3xl font-semibold mb-6">
-            Nossos Diferenciais
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <ul className="space-y-4">
-              <li className="flex items-start">
-                <span className="text-nexus-600 mr-3">🧠</span>
-                <div>
-                  <strong>Multimodelos validados</strong> – entregamos resultados
-                  com diferentes organismos para apoiar decisões seguras e
-                  eficazes.
-                </div>
-              </li>
-              <li className="flex items-start">
-                <span className="text-nexus-600 mr-3">📈</span>
-                <div>
-                  <strong>Foco regulatório e estratégico</strong> – ensaios baseados
-                  em diretrizes da OECD, ANVISA, IBAMA e REACH.
-                </div>
-              </li>
-              <li className="flex items-start">
-                <span className="text-nexus-600 mr-3">⚡</span>
-                <div>
-                  <strong>Agilidade com precisão</strong> – resultados em 3 a 7 dias
-                  úteis, sem filas acadêmicas.
-                </div>
-              </li>
-              <li className="flex items-start">
-                <span className="text-nexus-600 mr-3">🤝</span>
-                <div>
-                  <strong>Atendimento personalizado</strong> – pacotes sob medida
-                  para empresas em fase de registro, P&D ou MVP.
-                </div>
-              </li>
-            </ul>
+        {/* Center radial overlay to increase contrast behind the headline (subtle) */}
+        <div className="absolute inset-0 -z-10" aria-hidden="true" style={{ background: 'radial-gradient(ellipse at center, rgba(0,0,0,0.12), transparent 45%)' }} />
 
-            <div className="bg-nexus-50 p-6 rounded-lg">
-              <h3 className="text-xl font-semibold mb-4">
-                Comparativo com Z-Safe
-              </h3>
-              <p className="mb-4">
-                Z-Safe foca exclusivamente em Zebrafish; NexusBioTox atua com um
-                portfólio maior de modelos e direcionamento regulatório
-                multidisciplinar.
-              </p>
-              <a
-                href="/servicos"
-                className="inline-block bg-nexus-600 text-white px-4 py-2 rounded hover:bg-nexus-700"
+        {/* Abstract Pattern Overlay (increase opacity to better show pattern) */}
+        <div
+          className="absolute inset-0 bg-cover bg-center mix-blend-overlay -z-10"
+          style={{ backgroundImage: "url('https://img.usecurling.com/p/1920/1080?q=molecular%20structure&color=white')", opacity: 0.16 }}
+          aria-hidden="true"
+        />
+
+        {/* Floating Abstract Elements (slightly higher opacity) */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden -z-5" aria-hidden="true">
+           <img
+             src="https://img.usecurling.com/i?q=molecule&color=white&shape=outline"
+            className="absolute top-1/4 left-1/4 w-24 h-24 opacity-28 animate-float delay-0"
+             alt=""
+           />
+           <img
+             src="https://img.usecurling.com/i?q=dna&color=white&shape=outline"
+            className="absolute bottom-1/3 right-1/4 w-32 h-32 opacity-28 animate-float delay-1000"
+             alt=""
+           />
+           <img
+             src="https://img.usecurling.com/i?q=cell&color=white&shape=outline"
+            className="absolute top-1/3 right-10 w-16 h-16 opacity-22 animate-float delay-2000"
+             alt=""
+           />
+           <img
+             src="https://img.usecurling.com/i?q=science&color=white&shape=outline"
+            className="absolute bottom-20 left-20 w-28 h-28 opacity-22 animate-float delay-3000"
+             alt=""
+           />
+         </div>
+
+        <div className="container mx-auto px-4 text-center relative z-10 max-w-6xl">
+          <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold leading-tight mb-6 text-white">
+            {SLOGAN}
+          </h1>
+          <p className="text-lg md:text-xl text-white/90 mb-10 font-light">
+            {SUBSLOGAN}
+          </p>
+
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link to="/contatos">
+              <Button
+                size="lg"
+                className="w-full sm:w-auto bg-nexus-green hover:bg-nexus-darkGreen text-white text-lg py-4 px-6 rounded-full shadow-lg hover:scale-105 transition-transform flex items-center gap-2 justify-center"
               >
-                Conheça nossos serviços
-              </a>
+                QUERO TESTAR MEUS PRODUTOS
+                <ArrowRight className="ml-2 h-5 w-5" />
+              </Button>
+            </Link>
+
+            <button
+              onClick={scrollToModels}
+              className="w-full sm:w-auto inline-flex items-center justify-center border-2 border-white text-white hover:bg-white/10 bg-transparent text-lg py-4 px-6 rounded-full"
+              aria-label="Conhecer o Modelo"
+            >
+              Conhecer o Modelo
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Diferenciais + comparativo */}
+      <section aria-labelledby="differentials" id="differentials" className="py-16 bg-white" ref={modelsRef}>
+        <Container>
+          <h2 id="differentials-title" className="text-3xl font-semibold text-center mb-10">Nossos Diferenciais</h2>
+
+          <div className="w-full">
+            <div className="max-w-5xl mx-auto px-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                {/* Item 1 */}
+                <div className="flex gap-4 items-start">
+                  <div className="w-14 h-14 flex-shrink-0 bg-nexus-50 rounded-lg flex items-center justify-center shadow-sm">
+                    {Icon0 ? <Icon0 className="w-6 h-6 text-nexus-600" /> : <span className="text-2xl" aria-hidden="true">🧪</span>}
+                  </div>
+                  <div>
+                    <h3 className="font-semibold">Multimodelos validados</h3>
+                    <p className="text-sm text-nexus-600">Entregamos resultados com diferentes organismos para apoiar decisões seguras e eficazes.</p>
+                  </div>
+                </div>
+
+                {/* Item 2 */}
+                <div className="flex gap-4 items-start">
+                  <div className="w-14 h-14 flex-shrink-0 bg-nexus-50 rounded-lg flex items-center justify-center shadow-sm">
+                    {Icon1 ? <Icon1 className="w-6 h-6 text-nexus-600" /> : <span className="text-2xl" aria-hidden="true">⚖️</span>}
+                  </div>
+                  <div>
+                    <h3 className="font-semibold">Foco regulatório e estratégico</h3>
+                    <p className="text-sm text-nexus-600">Ensaios alinhados a guidelines da OECD, ANVISA, IBAMA e REACH para submissões confiáveis.</p>
+                  </div>
+                </div>
+
+                {/* Item 3 */}
+                <div className="flex gap-4 items-start">
+                  <div className="w-14 h-14 flex-shrink-0 bg-nexus-50 rounded-lg flex items-center justify-center shadow-sm">
+                    {Icon2 ? <Icon2 className="w-6 h-6 text-nexus-600" /> : <span className="text-2xl" aria-hidden="true">⚡</span>}
+                  </div>
+                  <div>
+                    <h3 className="font-semibold">Agilidade com precisão</h3>
+                    <p className="text-sm text-nexus-600">Fluxos otimizados com entrega de laudos entre 15 dias úteis a 7 meses dependendo do modelo animal escolhido.</p>
+                  </div>
+                </div>
+
+                {/* Item 4 */}
+                <div className="flex gap-4 items-start">
+                  <div className="w-14 h-14 flex-shrink-0 bg-nexus-50 rounded-lg flex items-center justify-center shadow-sm">
+                    {Icon3 ? <Icon3 className="w-6 h-6 text-nexus-600" /> : <span className="text-2xl" aria-hidden="true">👥</span>}
+                  </div>
+                  <div>
+                    <h3 className="font-semibold">Atendimento personalizado</h3>
+                    <p className="text-sm text-nexus-600">Pacotes sob medida para P&D, registro e desenvolvimento de produtos.</p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </Container>
       </section>
 
-      <AlternativeModelsSection />
-
+      {/* Serviços em cards (pré-visualização baseada em TEST_TYPES) */}
       <section aria-labelledby="services-offered" className="py-16 bg-gray-50">
         <Container>
-          <h2 id="services-offered" className="text-3xl font-semibold mb-6">
-            Serviços oferecidos
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="p-4 bg-white rounded shadow-sm">
-              <h4 className="font-semibold">Teste de toxicidade aguda (FET)</h4>
-              <p className="text-sm text-nexus-500">
-                Cosméticos, fármacos — Zebrafish
-              </p>
-            </div>
-            <div className="p-4 bg-white rounded shadow-sm">
-              <h4 className="font-semibold">Ensaio de estresse oxidativo</h4>
-              <p className="text-sm text-nexus-500">
-                Fitoterápicos, nanomateriais — Drosophila
-              </p>
-            </div>
-            <div className="p-4 bg-white rounded shadow-sm">
-              <h4 className="font-semibold">Triagem ambiental de bioinsumos</h4>
-              <p className="text-sm text-nexus-500">
-                Agroquímicos e nanofertilizantes — Artemia
-              </p>
-            </div>
-            <div className="p-4 bg-white rounded shadow-sm">
-              <h4 className="font-semibold">Ensaio de neurotoxicidade funcional</h4>
-              <p className="text-sm text-nexus-500">
-                Compostos neuroativos e inseticidas — Planária
-              </p>
-            </div>
-          </div>
-          <p className="mt-6 text-sm">
-            Possibilidade de laudos exploratórios ou regulatórios (RDC 409, OECD,
-            IBAMA)
-          </p>
-        </Container>
-      </section>
+          <h2 id="services-offered" className="text-3xl font-semibold text-center mb-6">Nossos Serviços</h2>
+          <p className="text-center text-nexus-600 mb-8">Soluções avançadas em toxicologia para garantir a segurança e eficácia do seu produto.</p>
 
-      <section aria-labelledby="who-we-serve" className="py-16 bg-white">
-        <Container>
-          <h2 id="who-we-serve" className="text-3xl font-semibold mb-6">
-            Quem atendemos
-          </h2>
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-            <div className="text-center p-4 bg-nexus-50 rounded">
-              🧴
-              <p className="mt-2">Startups de cosméticos</p>
-            </div>
-            <div className="text-center p-4 bg-nexus-50 rounded">
-              🌿
-              <p className="mt-2">Fitoterápicos e nutracêuticos</p>
-            </div>
-            <div className="text-center p-4 bg-nexus-50 rounded">
-              🌾
-              <p className="mt-2">Insumos agrícolas naturais</p>
-            </div>
-            <div className="text-center p-4 bg-nexus-50 rounded">
-              💊
-              <p className="mt-2">Startups de fármacos</p>
-            </div>
-            <div className="text-center p-4 bg-nexus-50 rounded">
-              🧫
-              <p className="mt-2">Universidades sem infraestrutura animal</p>
-            </div>
-          </div>
-
-          <div className="mt-6 bg-nexus-100 p-6 rounded">
-            <p className="font-semibold">
-              Se sua empresa não tem acesso a centros como Butantan ou Z-Safe, nós
-              levamos a ciência até você.
-            </p>
-          </div>
-        </Container>
-      </section>
-
-      <section aria-labelledby="knowledge" className="py-16 bg-gray-50">
-        <Container>
-          <h2 id="knowledge" className="text-3xl font-semibold mb-6">
-            Conhecimento aplicado
-          </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <article className="p-4 bg-white rounded shadow-sm">
-              <h4 className="font-semibold">
-                Como usar Zebrafish para validar cosméticos sem testes em coelhos
-              </h4>
-            </article>
-            <article className="p-4 bg-white rounded shadow-sm">
-              <h4 className="font-semibold">
-                5 motivos para adotar Drosophila em testes de fitoterápicos
-              </h4>
-            </article>
-            <article className="p-4 bg-white rounded shadow-sm">
-              <h4 className="font-semibold">
-                Nanotoxicologia e regulamentação: o que a ANVISA exige
-              </h4>
-            </article>
+            {TEST_TYPES.slice(0, 3).map((service) => {
+              const Icon = (service.icon as any) || null;
+              return (
+                <article key={service.name} className="bg-white rounded-lg overflow-hidden shadow-sm flex flex-col">
+                  <Link to="/servicos" aria-label={`Saiba mais sobre ${service.name}`} className="block relative h-40 md:h-36">
+                    <img
+                      src={service.image}
+                      alt={service.name}
+                      loading="lazy"
+                      className="w-full h-full object-cover"
+                    />
+                  </Link>
+
+                  <div className="p-6 text-center flex-1 flex flex-col">
+                    <div className="w-20 h-20 mx-auto bg-nexus-50 rounded-full flex items-center justify-center mb-4">
+                      {Icon ? <Icon className="w-6 h-6 text-nexus-600" /> : <span className="text-2xl">🧪</span>}
+                    </div>
+                    <h4 className="font-semibold">{service.name}</h4>
+                    <p className="text-sm text-nexus-500 mt-2 flex-1">{service.description}</p>
+                    <div className="mt-4">
+                      <Link to="/servicos" className="inline-block text-nexus-600 underline" aria-label={`Ver serviços`}>
+                        Saiba Mais →
+                      </Link>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
-          <div className="mt-6">
-            <a
-              href="/blog"
-              className="inline-block bg-nexus-600 text-white px-4 py-2 rounded hover:bg-nexus-700"
-            >
-              Acesse nosso centro de conhecimento
-            </a>
+
+          <div className="text-center mt-8">
+            <Link to="/servicos" className="inline-block border border-nexus-200 rounded-md px-5 py-3">Ver todos os serviços</Link>
           </div>
         </Container>
       </section>
 
-      <section className="py-12 bg-nexus-900 text-white">
+      {/* About section */}
+      <section aria-labelledby="about" className="py-16 bg-white">
         <Container>
-          <div className="flex flex-col md:flex-row items-center justify-between">
-            <div>
-              <h3 className="text-2xl font-semibold">
-                Pronto para avançar com testes confiáveis e regulatórios?
-              </h3>
-              <p className="mt-2">
-                Solicite um orçamento ou agende uma consultoria gratuita com
-                nossos especialistas.
-              </p>
+          <div className="grid md:grid-cols-2 gap-8 items-center">
+            <div className="bg-gradient-to-br from-nexus-50 to-white p-6 rounded-lg shadow-inner">
+              <div className="w-full h-64 bg-[linear-gradient(135deg,#e6f7ff,transparent)] rounded-lg flex items-center justify-center">
+                {/* placeholder image / hero visual */}
+                <div className="w-40 h-40 rounded-lg bg-white/20" aria-hidden="true"></div>
+              </div>
             </div>
-            <div className="mt-4 md:mt-0">
-              <a
-                href="/contato"
-                className="inline-block bg-white text-nexus-900 px-5 py-3 rounded font-semibold"
-              >
-                Solicitar orçamento
-              </a>
+
+            <div>
+              <h2 id="about" className="text-3xl font-semibold mb-4">Sobre a NexusBioTox</h2>
+              <p className="text-nexus-600 mb-4">Nossa missão é transformar a toxicologia através de métodos alternativos, éticos e precisos. Unimos ciência de ponta e compromisso regulatório para oferecer análises que protegem a vida e o meio ambiente.</p>
+
+              <ul className="space-y-3 mb-4">
+                <li className="flex items-start gap-3">
+                  <CheckCircle className="w-5 h-5 text-nexus-green mt-1" />
+                  <span>Compromisso com o bem-estar e 3Rs</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <CheckCircle className="w-5 h-5 text-nexus-green mt-1" />
+                  <span>Tecnologia de ponta em análises</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <CheckCircle className="w-5 h-5 text-nexus-green mt-1" />
+                  <span>Equipe multidisciplinar especializada</span>
+                </li>
+              </ul>
+
+              <div>
+                <Link to="/sobre" className="inline-block bg-nexus-600 text-white px-4 py-2 rounded">Conheça Nossa História</Link>
+              </div>
             </div>
           </div>
         </Container>
       </section>
+
+      {/* Large CTA */}
+      <section className="py-20" style={{ background: 'linear-gradient(180deg,#1b1d2a,#272a3a)' }}>
+        <Container>
+          <div className="text-center text-white max-w-4xl mx-auto">
+            <h2 className="text-4xl font-bold mb-4">Pronto para Transformar a Segurança dos Seus Produtos?</h2>
+            <p className="mb-8 text-nexus-200">Entre em contato hoje mesmo e descubra como nossas soluções podem acelerar seus processos com segurança e compliance.</p>
+            <Link to="/contatos" className="inline-block bg-nexus-green text-white px-6 py-3 rounded-full text-lg font-semibold">Solicitar Orçamento Agora</Link>
+          </div>
+        </Container>
+      </section>
+
+      {/* Alternative models section (existing) */}
+      <AlternativeModelsSection />
     </main>
   );
 };

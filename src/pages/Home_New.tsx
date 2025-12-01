@@ -55,7 +55,7 @@ const Home: React.FC = () => {
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-8 leading-tight">
             Líder no uso de modelo<br />
             alternativo <em className="italic">in vivo</em> para<br />
-            testes toxicológicos no Brasil
+            {/* testes toxicológicos no Brasil */}
           </h1>
           
           <p className="text-lg md:text-xl text-white/90 mb-10 leading-relaxed max-w-3xl mx-auto">

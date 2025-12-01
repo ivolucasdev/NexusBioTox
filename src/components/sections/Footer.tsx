@@ -41,6 +41,10 @@ export const Footer: React.FC = () => {
             <p className="text-nexus-400 text-sm">
               {COMPANY_INFO.description}
             </p>
+            <div className="mt-4 text-nexus-400 text-sm">
+              <div><strong>CNPJ:</strong> 12.345.678/0001-99</div>
+              <div>{COMPANY_INFO.contact.location} • {COMPANY_INFO.contact.phone}</div>
+            </div>
           </div>
 
           <div>
@@ -77,3 +81,5 @@ export const Footer: React.FC = () => {
     </footer>
   );
 };
+
+export default Footer;
