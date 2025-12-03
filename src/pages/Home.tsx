@@ -8,8 +8,8 @@ import { Container, Button } from '../components/ui';
 import { TEST_TYPES } from '../data/constants';
 
 export const Home: React.FC = () => {
-  const SLOGAN = 'Líder no uso de modelos alternativos in vivo para testes toxicológicos no Brasil';
-  const SUBSLOGAN = 'Inovação que conecta ciências, segurança e futuro.';
+  const SLOGAN = 'Avaliações toxicológicas eficientes e éticas para acelerar o desenvolvimento do seu produto.';
+  const SUBSLOGAN = 'Conectando ciência, segurança e futuro para transformar inovação em resultados.';
   const modelsRef = useRef<HTMLElement | null>(null);
   const [isDark, setIsDark] = useState(false);
 
@@ -32,6 +32,10 @@ export const Home: React.FC = () => {
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
 
+  // Usar imagem local apenas em desenvolvimento para testar visual do About (Vite)
+  const isDev = Boolean((import.meta as any).env?.DEV);
+  const devHeroImage = '/src/assets/images/about-nexusbiotox.jpg';
+
   return (
     <main>
       {/* Hero Section - inspirado no exemplo funcional */}
@@ -45,10 +49,10 @@ export const Home: React.FC = () => {
         {/* Center radial overlay to increase contrast behind the headline (subtle) */}
         <div className="absolute inset-0 -z-10" aria-hidden="true" style={{ background: 'radial-gradient(ellipse at center, rgba(0,0,0,0.12), transparent 45%)' }} />
 
-        {/* Abstract Pattern Overlay (increase opacity to better show pattern) */}
+        {/* Abstract Pattern Overlay (dev: usar imagem about-nexusbiotox, prod: fallback de moléculas) */}
         <div
           className="absolute inset-0 bg-cover bg-center mix-blend-overlay -z-10"
-          style={{ backgroundImage: "url('https://img.usecurling.com/p/1920/1080?q=molecular%20structure&color=white')", opacity: 0.16 }}
+          style={{ backgroundImage: isDev ? `url('${devHeroImage}')` : "url('https://img.usecurling.com/p/1920/1080?q=molecular%20structure&color=white')", opacity: isDev ? 0.28 : 0.16 }}
           aria-hidden="true"
         />
 
@@ -77,7 +81,7 @@ export const Home: React.FC = () => {
          </div>
 
         <div className="container mx-auto px-4 text-center relative z-10 max-w-6xl">
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold leading-tight mb-6 text-white">
+          <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold leading-tight mb-6 text-nexus-500">
             {SLOGAN}
           </h1>
           <p className="text-lg md:text-xl text-white/90 mb-10 font-light">

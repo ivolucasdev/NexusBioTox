@@ -30,7 +30,7 @@ export const Footer: React.FC = () => {
   return (
     <footer className="bg-nexus-900 text-white py-12" role="contentinfo" aria-label="Footer">
       <Container>
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 items-start">
           <div>
             <LogoWithText 
               theme="dark" 
@@ -70,6 +70,21 @@ export const Footer: React.FC = () => {
               <p aria-label="Email">{COMPANY_INFO.contact.email}</p>
               <p aria-label="Phone">{COMPANY_INFO.contact.phone}</p>
               <p aria-label="Location">{COMPANY_INFO.contact.location}</p>
+            </div>
+          </div>
+
+          <div className="mt-6 md:mt-0">
+            <h4 className="font-semibold mb-4">Nossas Redes Sociais</h4>
+            <div className="text-sm">
+              <a
+                href="https://linktr.ee/nexusbiotox"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-nexus-400 hover:text-white transition-colors inline-flex items-center gap-2"
+                aria-label="Abrir Linktree NexusBioTox em nova aba"
+              >
+                📱 Visite nosso Linktree
+              </a>
             </div>
           </div>
         </div>
